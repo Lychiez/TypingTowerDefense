@@ -47,7 +47,6 @@ func destroy() -> void:
 	if health <= 0:
 		visible = false
 		print("+1 key")
-		PlayerData.keys += 1
 		enemyDeath.emit(global_position)
 		print("signal emitted!")
 	currWord = ""

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="playerData" format=3 uid="uid://b3rhkoh3x6ugg"]
+
+[ext_resource type="Script" uid="uid://dnf3eknhw6o4p" path="res://scenes/player/playerData.gd" id="1_apyku"]
+
+[resource]
+script = ExtResource("1_apyku")
+metadata/_custom_type_script = "uid://dnf3eknhw6o4p"

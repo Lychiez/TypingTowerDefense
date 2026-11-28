@@ -4,13 +4,15 @@ extends Node
 signal streak_changed(new_streak)
 @export var health = 100
 @export var input: String = ""
-@export var keys: int = 10
+@export var keys = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
 
 # Will likely be used for increasing score multiplicatively?
 # Also can be used to measure typing accuracy
 var streak = 0
 var currEnemy: Enemy = null
+
+
 
 # Handles keyboard input
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,9 +71,10 @@ func deal_damage(currEnemy: Enemy) -> void:
 	if (currEnemy.health > 0):
 		currEnemy.health -= 50
 		currEnemy.currWord = WordClass.wordsList.pick_random()
-	if currEnemy.health == 0:
+	if currEnemy.health <= 0:
 		print("Enemy defeated")
 		currEnemy.destroy()
+		keys.keys += 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

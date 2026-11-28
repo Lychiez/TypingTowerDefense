@@ -26,6 +26,7 @@ func _process(delta: float) -> void:
 func deathPopUp (death_position: Vector2) -> void:
 		var popUp: Sprite2D = Sprite2D.new()
 		popUp.global_position = death_position
+		popUp.global_position.y -= 20
 		popUp.texture = popUpTexture
 		popUp.scale = Vector2(3,3)
 		add_child(popUp)

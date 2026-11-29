@@ -55,9 +55,6 @@ func destroy() -> void:
 func attack() -> void:
 	pass
 
-func touchingTower(Vector2) -> bool:
-	return true
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# spawn() is set in ready for enemy just for prototype
@@ -70,7 +67,3 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	position.x -= 30 * delta
-
-
-func _on_tower_2_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.

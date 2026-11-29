@@ -1,42 +1,48 @@
 extends Sprite2D
 signal destroyed
 
-var health = 3 
-@export var three_lives:= Rect2(134, 2, 345, 867)
-@export var two_lives:= Rect2(507, 5, 345, 867)
-@export var one_lives:= Rect2(887, 31, 345, 867)
-@export var no_lives:= Rect2(1274, 42, 345, 867)
+#30 health for testing
+var health = 100
+@export var three_lives := Rect2(134, 2, 345, 867)
+@export var two_lives := Rect2(507, 5, 345, 867)
+@export var one_lives := Rect2(887, 31, 345, 867)
+@export var no_lives := Rect2(1274, 42, 345, 867)
 
-func _update_appearance() -> void:
+func updateAppearance() -> void:
 	region_enabled = true
-	match health:
-		3: region_rect = three_lives
-		2: region_rect = two_lives
-		1: region_rect = one_lives
-		0: region_rect = no_lives
-			
+	if health >= 75:
+		region_rect = three_lives
+	elif health >= 50:
+		region_rect = two_lives
+	elif health > 0:
+		region_rect = one_lives
+	else:
+		region_rect = no_lives
 
-func _ready() -> void:
-	#$Area2D.area_entered.connect(_on_enemy_entered)
-	pass
-
-func _get_health() -> int:
+func getHealth() -> int:
 	return health
 
-func _decrement_health() -> void:
-	if health <= 0:
-		destroyed.emit()
+func decrementHealth(damage: int) -> void:
+	if health <= 0 or damage <= 0:
 		return
-	health -= 1
-	_update_appearance()
-	# Update the tower's appearance here.
+	health = maxi(health - damage, 0)
+	updateAppearance()
 	if health == 0:
 		destroyed.emit()
 
 func _on_tower_2_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("enemies") or body.is_queued_for_deletion():
+	var enemy := body as Enemy
+	if health <= 0 or not enemy or not enemy.is_in_group("enemies") or enemy.is_queued_for_deletion():
 		return
-	body.queue_free()
-	print("This shit do NOT work")
-	_decrement_health()
-		
+	var enemySprite := enemy.Sprite
+	if enemySprite.animation == &"attack":
+		return
+	enemy.set_process(false)
+	enemySprite.animation_finished.connect(_on_enemy_attack_finished.bind(enemy), CONNECT_ONE_SHOT)
+	enemySprite.play(&"attack")
+
+func _on_enemy_attack_finished(enemy: Enemy) -> void:
+	if enemy.is_queued_for_deletion() or enemy.health <= 0:
+		return
+	enemy.queue_free()
+	decrementHealth(enemy.damage)

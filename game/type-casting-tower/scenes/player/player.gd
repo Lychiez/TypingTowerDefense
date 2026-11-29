@@ -7,72 +7,65 @@ signal streak_changed(new_streak)
 @export var keys = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
 
-# Will likely be used for increasing score multiplicatively?
-# Also can be used to measure typing accuracy
 var streak = 0
 var currEnemy: Enemy = null
-
-
 
 # Handles keyboard input
 func _unhandled_input(event: InputEvent) -> void:
 	var typedChar = ''
-	# Handling for keyboard input
 	if event is InputEventKey and event.pressed:
-		# Handler for keyboard backspace
+		if not is_instance_valid(currEnemy) or currEnemy.is_queued_for_deletion():
+			currEnemy = null
+			input = ""
 		if event.keycode == KEY_BACKSPACE:
 			print("backspace pressed")
 			if not input.is_empty():
 				input = input.left(-1)
 				currEnemy.checkAcc(input)
-			else:
+			if input.is_empty():
 				currEnemy = null
 			return
-		# Handler for keyboard enter
 		elif event.keycode == KEY_ENTER:
+			if currEnemy == null:
+				return
 			if input == currEnemy.currWord:
 				print("Word is correct!")
-				deal_damage(currEnemy)
+				dealDamage(currEnemy)
 				streak += 1
 				streak_changed.emit(streak)
 			else:
-				print("word wan't correct, reset streak")
 				streak = 0
 				streak_changed.emit(streak)
-			# Standard keyboard games have enter always reset input.
 			input = ""
-			currEnemy.checkAcc(input)
+			if currEnemy.health <= 0:
+				currEnemy = null
+			else:
+				currEnemy.checkAcc(input)
 			return
-		# use event.unicode to make keyboard layout malleable.
-		# Could also use event.keycode but would mean you'd
-		# have to add extra code for different keyboard layouts.
 		typedChar = char(event.unicode)
 		if currEnemy == null:
-			grab_enemy(typedChar)
-		input += typedChar
-		print("Pressed ", typedChar)
-		# For Color Coding the Word as you type.
+			grabEnemy(typedChar)
 		if currEnemy != null:
+			input += typedChar
 			currEnemy.checkAcc(input)
 		get_viewport().set_input_as_handled()
 
 # Used to grab enemy for dedicated input
 # When typing a word should only be able to type that one word
 # Unless you backspace fully and input becomes "" again.
-func grab_enemy(currentChar: String) -> void:
+func grabEnemy(currentChar: String) -> void:
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	for node in enemies:
-		# cast node as enemy type
 		var enemy = node as Enemy
-		if enemy and enemy.currWord.begins_with(currentChar):
+		if enemy and enemy.health > 0 and not enemy.is_queued_for_deletion() and enemy.currWord.begins_with(currentChar):
 			currEnemy = enemy
+			return
 
-func deal_damage(currEnemy: Enemy) -> void:
+func dealDamage(currEnemy: Enemy) -> void:
 	if (currEnemy.health > 0):
 		currEnemy.health -= 50
 		currEnemy.currWord = WordClass.wordsList.pick_random()
 	if currEnemy.health <= 0:
-		print("Enemy defeated")
 		currEnemy.destroy()
 		keys.keys += 1
 

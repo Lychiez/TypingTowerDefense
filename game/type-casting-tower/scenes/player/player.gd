@@ -7,6 +7,8 @@ signal streak_changed(new_streak)
 @export var keys = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
 
+
+
 var streak = 0
 var currEnemy: Enemy = null
 

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="playerData" format=3 uid="uid://b3rhkoh3x6ugg"]
 
+[ext_resource type="Script" uid="uid://b8r7n5ystcofo" path="res://assets/Items/shop_data.gd" id="1_0ofnk"]
 [ext_resource type="Script" uid="uid://dnf3eknhw6o4p" path="res://scenes/player/playerData.gd" id="1_apyku"]
 
 [resource]

@@ -5,14 +5,14 @@ extends Control
 @export_file("*.tscn") var menu_scene: String
 
 func _ready() -> void:
-	display_scores()
+	displayScores()
 	
-func display_scores() -> void:
+func displayScores() -> void:
 	for child in scores_box.get_children():
 		scores_box.remove_child(child)
 		child.queue_free()
 
-	var scores: Array = ScoreManager.load_scores()
+	var scores: Array = ScoreManager.loadScores()
 	scores_box.add_theme_constant_override("separation", 8)
 
 	if scores.is_empty():
@@ -36,7 +36,7 @@ func display_scores() -> void:
 
 		var label := Label.new()
 		label.add_theme_font_size_override("font_size", 32)
-		label.text = "%d. Streak: %d" % [i + 1, int(scores[i])]
+		label.text = "%d. Scores: %d" % [i + 1, int(scores[i])]
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 		box.add_child(label)

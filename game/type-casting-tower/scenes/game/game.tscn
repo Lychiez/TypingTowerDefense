@@ -20,6 +20,11 @@ size = Vector2(46.217644, 168.25226)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gq1x7"]
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="Theme" id="Theme_dfoqs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcfrx"]
+bg_color = Color(0.21176471, 0.6, 0.25490198, 1)
+
 [node name="Game" type="Control" unique_id=1119010962 node_paths=PackedStringArray("tower", "player")]
 layout_mode = 3
 anchors_preset = 15
@@ -152,6 +157,7 @@ layout_mode = 2
 texture = ExtResource("4_lfrn8")
 
 [node name="Textbox" type="RichTextLabel" parent="." unique_id=849033249]
+visible = false
 custom_minimum_size = Vector2(512, 128)
 layout_mode = 0
 offset_left = 344.0
@@ -188,7 +194,7 @@ position = Vector2(1166.8405, 544.04)
 
 [node name="player" parent="." unique_id=912395618 instance=ExtResource("7_otnwt")]
 position = Vector2(197, 203)
-scale = Vector2(3.5, 3.5)
+scale = Vector2(5, 5)
 
 [node name="Tower" type="Sprite2D" parent="." unique_id=1871822049]
 position = Vector2(201, 343)
@@ -251,5 +257,14 @@ theme_override_font_sizes/font_size = 70
 text = "Your Score is:
 0"
 horizontal_alignment = 1
+
+[node name="ReturnToMainMenu" type="Button" parent="MarginContainer/Game Over Box" unique_id=1376926364]
+custom_minimum_size = Vector2(250, 180)
+layout_mode = 2
+theme = SubResource("Theme_dfoqs")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_lcfrx")
+text = "Main Menu"
+script = ExtResource("6_4j704")
 
 [connection signal="body_entered" from="Tower/Tower2" to="Tower" method="_on_tower_2_body_entered"]

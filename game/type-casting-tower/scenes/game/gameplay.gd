@@ -7,6 +7,7 @@ const POPUP_TEXTURE := preload("res://assets/Input Prompts Pixel - Kenny/Tiles/t
 
 var sessionEnded := false
 var streak := 0
+var score := 0
 
 @onready var streakBox: Label = $Streak
 @onready var gameOverBox: MarginContainer = $MarginContainer
@@ -19,6 +20,10 @@ func _ready() -> void:
 		enemyNode.enemyDeath.connect(_on_enemy_death.bind(enemyNode))
 
 func _on_enemy_death(deathPosition: Vector2i, defeatedEnemy: Enemy) -> void:
+	if(defeatedEnemy.damage > 10):
+		score += 5
+	else:
+		score += 1
 	defeatedEnemy.queue_free()
 	var popup := Sprite2D.new()
 	popup.texture = POPUP_TEXTURE
@@ -41,5 +46,6 @@ func _on_tower_destroyed() -> void:
 	for enemyNode in get_tree().get_nodes_in_group("enemies"):
 		if not enemyNode.is_queued_for_deletion():
 			enemyNode.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
-	finalStreak.text = "Final Streak:\n%d" % streak
+	finalStreak.text = "Final Score:\n%d" % (score + streak)
+	ScoreManager.saveScore(score + streak)
 	gameOverBox.show()

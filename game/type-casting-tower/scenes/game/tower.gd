@@ -2,7 +2,7 @@ extends Sprite2D
 signal destroyed
 
 #30 health for testing
-var health = 100
+var health = 30
 @export var three_lives := Rect2(134, 2, 345, 867)
 @export var two_lives := Rect2(507, 5, 345, 867)
 @export var one_lives := Rect2(887, 31, 345, 867)
@@ -14,7 +14,7 @@ func updateAppearance() -> void:
 		region_rect = three_lives
 	elif health >= 50:
 		region_rect = two_lives
-	elif health > 0:
+	elif health >= 25:
 		region_rect = one_lives
 	else:
 		region_rect = no_lives

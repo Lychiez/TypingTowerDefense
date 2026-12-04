@@ -87,5 +87,10 @@ Initial release of Type Casting Tower complete with waves, cosmetics, buffs and 
 
 [16] MDN Web Docs, “CSS Grid Layout,” used for multi-column grid listings on the showcase website. [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout. [Accessed: Dec. 2, 2026].
 
+[17] Main Menu Music, "Google Gemini Music AI," used to create the music for the main menu. [Online]. Available: https://www.gemenimusic.com/. 
+prompt "local goblin tribe finds out wizard has bank and tries to rob him 
+calm music for a main menu screen for a tower defense game for children where a wizard sits upon the top of the tower waiting to defend against an invasion of goblins.
+the music is for before the actual siege" [Accessed: Dec. 3, 2026].
+
 ## Educational Disclaimer
 This project was developed strictly for educational and classroom purposes as part of a school assignment. All copyrighted assets (including audio clips, images, or trademarks) belong to their respective owners. No copyright infringement is intended, and this project is not monetized or intended for commercial distribution under Fair Use guidelines.

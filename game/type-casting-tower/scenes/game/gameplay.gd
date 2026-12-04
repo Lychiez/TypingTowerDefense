@@ -19,11 +19,11 @@ var score := 0
 func _ready() -> void:
 	if playerData.boughtItems != null:
 		for item in playerData.boughtItems.values():
-			if item.equipped == true:
-				item.itemSprite.position = player.position
-				item.itemSprite.position.y -= 50
-				item.itemSprite.scale = Vector2(2, 2)
-				add_child(item.itemSprite)
+			if item.equipped and is_instance_valid(item.itemSprite):
+				var hat := item.itemSprite.duplicate() as Sprite2D
+				hat.position = player.position + Vector2(0, -50)
+				hat.scale = Vector2(2, 2)
+				add_child(hat)
 	waveController.enemy_spawned.connect(_on_enemy_spawned)
 	waveController.wave_cleared.connect(_on_wave_cleared)
 	player.streak_changed.connect(_on_streak_changed)
@@ -33,20 +33,11 @@ func _ready() -> void:
 func _on_enemy_spawned(enemyNode: Enemy) -> void:
 	enemyNode.enemyDeath.connect(_on_enemy_death)
 
-#Saving Score for now temporarily after one completed wave.
 func _on_wave_cleared() -> void:
-	sessionEnded = true
-	player.set_process_unhandled_input(false)
-	for enemyNode in get_tree().get_nodes_in_group("enemies"):
-		if not enemyNode.is_queued_for_deletion():
-			enemyNode.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
-	finalStreak.text = "Final Score:\n%d" % (score + streak)
-	ScoreManager.saveScore(score + streak)
-	gameOverBox.show()
-	pass
+	_finish_session()
 
 func _on_enemy_death(deathPosition: Vector2i, enemyDamage: int) -> void:
-	if (enemyDamage >= 10):
+	if (enemyDamage > 10):
 		score += 5
 	else:
 		score += 1
@@ -64,6 +55,10 @@ func _on_streak_changed(newStreak: int) -> void:
 	streakBox.text = "Streak: %d" % streak
 
 func _on_tower_destroyed() -> void:
+	_finish_session()
+
+
+func _finish_session() -> void:
 	if sessionEnded:
 		return
 	sessionEnded = true
@@ -71,6 +66,15 @@ func _on_tower_destroyed() -> void:
 	for enemyNode in get_tree().get_nodes_in_group("enemies"):
 		if not enemyNode.is_queued_for_deletion():
 			enemyNode.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
-	finalStreak.text = "Final Score:\n%d" % (score + streak)
-	ScoreManager.saveScore(score + streak)
+	var final_score := score + streak
+	finalStreak.text = "Final Score:\n%d" % final_score
+	var save_error := ScoreManager.saveScore(final_score)
+	if save_error != OK:
+		push_warning("Could not save high score: %s" % error_string(save_error))
 	gameOverBox.show()
+
+
+func _on_play_again_pressed() -> void:
+	var reload_error := get_tree().reload_current_scene()
+	if reload_error != OK:
+		push_warning("Could not restart the game: %s" % error_string(reload_error))

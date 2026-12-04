@@ -1,30 +1,32 @@
 extends Node
 
-const SCORE_FILE := "user://scores.cfg"
+const HighScoreSave = preload("res://scenes/game/high_score_save.gd")
+const SCORE_FILE := "user://high_scores.tres"
+const MAX_SCORES := 10
 
 
 func saveScore(best_score: int) -> Error:
-	var config := ConfigFile.new()
-	var error := config.load(SCORE_FILE)
+	var data := _load_save()
+	if data == null:
+		return ERR_FILE_CORRUPT
 
-	if error != OK and error != ERR_FILE_NOT_FOUND:
-		return error
+	data.last_session_id += 1
+	data.top_scores.append({"session_id": data.last_session_id, "score": best_score})
+	data.top_scores.sort_custom(func(a, b): return a["score"] > b["score"])
+	if data.top_scores.size() > MAX_SCORES:
+		data.top_scores.resize(MAX_SCORES)
 
-	var scores: Array = config.get_value("highscores", "top_scores", [])
-
-	scores.append(best_score)
-	scores.sort()
-	scores.reverse()
-
-	if scores.size() > 10:
-		scores.resize(10)
-
-	config.set_value("highscores", "top_scores", scores)
-	return config.save(SCORE_FILE)
+	return ResourceSaver.save(data, SCORE_FILE)
 
 
 func loadScores() -> Array:
-	var config := ConfigFile.new()
-	if config.load(SCORE_FILE) != OK:
+	var data := _load_save()
+	if data == null:
 		return []
-	return config.get_value("highscores", "top_scores", [])
+	return data.top_scores
+
+
+func _load_save() -> HighScoreSave:
+	if not FileAccess.file_exists(SCORE_FILE):
+		return HighScoreSave.new()
+	return ResourceLoader.load(SCORE_FILE, "", ResourceLoader.CACHE_MODE_IGNORE) as HighScoreSave

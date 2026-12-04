@@ -36,7 +36,8 @@ func displayScores() -> void:
 
 		var label := Label.new()
 		label.add_theme_font_size_override("font_size", 32)
-		label.text = "%d. Scores: %d" % [i + 1, int(scores[i])]
+		var entry: Dictionary = scores[i]
+		label.text = "%d. Session %s : Score %d" % [i + 1, str(entry["session_id"]), int(entry["score"])]
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 		box.add_child(label)

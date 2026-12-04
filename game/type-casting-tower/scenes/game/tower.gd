@@ -2,7 +2,7 @@ extends Sprite2D
 signal destroyed
 
 #30 health for testing
-var health = 30
+var health = 10
 @export var three_lives := Rect2(134, 2, 345, 867)
 @export var two_lives := Rect2(507, 5, 345, 867)
 @export var one_lives := Rect2(887, 31, 345, 867)

@@ -8,7 +8,7 @@ signal enemy_defeated()
 @export var input: String = ""
 @export var playerData = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
-
+@export var session: int = 0
 
 
 
@@ -90,7 +90,8 @@ func dealDamage(currEnemy: Enemy) -> void:
 
 		enemy_defeated.emit()
 		
-
+func incrementSession()->void:
+	session += 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

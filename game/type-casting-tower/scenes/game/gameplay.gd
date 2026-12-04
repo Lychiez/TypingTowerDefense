@@ -4,6 +4,7 @@ const POPUP_TEXTURE := preload("res://assets/Input Prompts Pixel - Kenny/Tiles/t
 
 @export var tower: Node
 @export var player: Node
+@export var waveController: waveController
 
 var sessionEnded := false
 var streak := 0
@@ -21,17 +22,32 @@ func _ready() -> void:
 				item.itemSprite.position = Vector2(215, 165)
 				item.itemSprite.scale = Vector2(0.35, 0.35)
 				add_child(item.itemSprite)
+	waveController.enemy_spawned.connect(_on_enemy_spawned)
+	waveController.wave_cleared.connect(_on_wave_cleared)
 	player.streak_changed.connect(_on_streak_changed)
 	tower.destroyed.connect(_on_tower_destroyed)
-	for enemyNode: Enemy in get_tree().get_nodes_in_group("enemies"):
-		enemyNode.enemyDeath.connect(_on_enemy_death.bind(enemyNode))
+	waveController.start_wave(2);
 
-func _on_enemy_death(deathPosition: Vector2i, defeatedEnemy: Enemy) -> void:
-	if(defeatedEnemy.damage > 10):
+func _on_enemy_spawned(enemyNode: Enemy) -> void:
+	enemyNode.enemyDeath.connect(_on_enemy_death)
+
+#Saving Score for now temporarily after one completed wave.
+func _on_wave_cleared() -> void:
+	sessionEnded = true
+	player.set_process_unhandled_input(false)
+	for enemyNode in get_tree().get_nodes_in_group("enemies"):
+		if not enemyNode.is_queued_for_deletion():
+			enemyNode.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
+	finalStreak.text = "Final Score:\n%d" % (score + streak)
+	ScoreManager.saveScore(score + streak)
+	gameOverBox.show()
+	pass
+
+func _on_enemy_death(deathPosition: Vector2i, enemyDamage: int) -> void:
+	if (enemyDamage >= 10):
 		score += 5
 	else:
 		score += 1
-	defeatedEnemy.queue_free()
 	var popup := Sprite2D.new()
 	popup.texture = POPUP_TEXTURE
 	popup.scale = Vector2(3, 3)

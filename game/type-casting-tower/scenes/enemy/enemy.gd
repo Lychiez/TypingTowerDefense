@@ -1,30 +1,37 @@
 class_name Enemy
 extends Node2D
-signal enemyDeath(deathPos: Vector2i)
+signal enemyDeath(deathPos: Vector2i, enemyDamage: int)
+
 # Export enemy stats
 @export var health = 100
 @export var damage = 10
 @export var speed = 10
 # currWord set to "" for empty string, will be set when enemy spawns through spawn() func.
 @export var currWord = ""
-
 @onready var enemyText: RichTextLabel = $EnemyText
 @onready var Sprite: AnimatedSprite2D = $Enemy
 
 # Position is global to the scene/node in godot, so no need for position variable. 
 
-func spawn() -> void:
-	# Set Values for prototype, will likely be changed to be set based on enemy type
-	# Static values for prototype
-	health = 100
-	damage = 10
-	speed = 10
-	visible = true
+# used by waveController to set the word for the enemy
+func set_word() -> void:
 	currWord = WordClass.wordsList.pick_random()
-	enemyText.text = currWord
-	# set enemy text to be above the sprite
-	# anchor preset set to center means you
-	# don't have to change x position based on word size.
+
+# used by player to set opacity and layering of enemies to make it easy to see
+# which word is being typed.
+func set_word_state(is_target: bool) -> void:
+	if is_target == true:
+		enemyText.modulate.a = 1.0
+		enemyText.z_index = 10
+	else:
+		enemyText.modulate.a = 0.5
+		enemyText.z_index = 1
+
+func clear_word_states() -> void:
+	var enemies = get_tree().get_nodes_in_group("enemies")
+	for node in enemies:
+		var enemy = node as Enemy
+		enemy.set_word_state(false)
 
 # Used to check accuracy, ie. change coloring of letters.
 # For prototype, likely won't need to include it
@@ -47,23 +54,23 @@ func destroy() -> void:
 	if health <= 0:
 		visible = false
 		print("+1 key")
-		enemyDeath.emit(global_position)
+		enemyDeath.emit(global_position, damage)
+		queue_free()
 		print("signal emitted!")
-	currWord = ""
-	set_process(false)
+		currWord = ""
+		set_process(false)
 
 func attack() -> void:
 	pass
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# spawn() is set in ready for enemy just for prototype
-	# spawn() will be called by wave factory function in later
-	# prototypes likely
-	spawn()
+	# The rich text label should be set when the enemy enters the scene tree
+	# To avoid null errors, from accessing it before its been instantiated.
+	enemyText.text = currWord
 	Sprite.play("default")
 
 # _process will mainly be used for loading and for animating the sprites frames.
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position.x -= 30 * delta
+	position.x -= speed * delta

@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://c45a1ypatimov" path="res://assets/goblin_frames/attack_03.png" id="6_attack"]
 [ext_resource type="Texture2D" uid="uid://vehu78vy88dw" path="res://assets/goblin_frames/attack_04.png" id="7_attack"]
 
+[sub_resource type="Theme" id="Theme_nbhyu"]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_o3385"]
 animations = [{
 "frames": [{
@@ -55,6 +57,8 @@ offset_top = -125.0
 offset_bottom = -102.0
 grow_horizontal = 0
 scale = Vector2(2, 2)
+theme = SubResource("Theme_nbhyu")
+theme_override_colors/default_color = Color(0.88825995, 0.5232472, 0.27796894, 1)
 text = "Tester"
 fit_content = true
 autowrap_mode = 0

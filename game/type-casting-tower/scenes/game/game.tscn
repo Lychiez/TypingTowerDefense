@@ -237,6 +237,7 @@ vertical_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=646993981]
 visible = false
+z_index = 20
 custom_minimum_size = Vector2(512, 512)
 layout_mode = 0
 offset_left = 347.00003
@@ -266,13 +267,28 @@ text = "Your Score is:
 0"
 horizontal_alignment = 1
 
-[node name="ReturnToMainMenu" type="Button" parent="MarginContainer/Game Over Box" unique_id=1376926364]
-custom_minimum_size = Vector2(250, 180)
+[node name="Actions" type="HBoxContainer" parent="MarginContainer/Game Over Box" unique_id=2038756285]
 layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlayAgain" type="Button" parent="MarginContainer/Game Over Box/Actions" unique_id=1817718082]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
 theme = SubResource("Theme_dfoqs")
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_lcfrx")
+text = "Play Again"
+
+[node name="ReturnToMainMenu" type="Button" parent="MarginContainer/Game Over Box/Actions" unique_id=1376926364]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_dfoqs")
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_lcfrx")
 text = "Main Menu"
 script = ExtResource("6_4j704")
 
 [connection signal="body_entered" from="Tower/Tower2" to="Tower" method="_on_tower_2_body_entered"]
+[connection signal="pressed" from="MarginContainer/Game Over Box/Actions/PlayAgain" to="." method="_on_play_again_pressed"]

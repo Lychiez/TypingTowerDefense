@@ -2,6 +2,9 @@ class_name Enemy
 extends Node2D
 signal enemyDeath(deathPos: Vector2i, enemyDamage: int)
 
+#a constant to ensure no overlapping texts
+const LABEL_LIFT := 52.0
+
 # Export enemy stats
 @export var health = 100
 @export var damage = 10
@@ -10,12 +13,17 @@ signal enemyDeath(deathPos: Vector2i, enemyDamage: int)
 @export var currWord = ""
 @onready var enemyText: RichTextLabel = $EnemyText
 @onready var Sprite: AnimatedSprite2D = $Enemy
+@onready var _label_base_y := enemyText.position.y
 
 # Position is global to the scene/node in godot, so no need for position variable. 
 
 # used by waveController to set the word for the enemy
 func set_word() -> void:
 	currWord = WordClass.wordsList.pick_random()
+
+func set_queue_position(queue_index: int) -> void:
+	var lift := LABEL_LIFT if queue_index % 2 == 1 else 0.0
+	enemyText.position.y = _label_base_y - lift
 
 # used by player to set opacity and layering of enemies to make it easy to see
 # which word is being typed.
@@ -39,6 +47,10 @@ func clear_word_states() -> void:
 # and updates for accuracy.
 func checkAcc(input: String) -> void:
 	enemyText.clear()
+	if input.is_empty():
+		enemyText.add_text(currWord)
+		return
+
 	for i in range(currWord.length()):
 		var letter_color := Color.WHITE
 		if i < input.length():

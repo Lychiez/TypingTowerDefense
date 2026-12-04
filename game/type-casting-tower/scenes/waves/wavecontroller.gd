@@ -61,6 +61,15 @@ func spawn_enemy(enemyType: String) -> void:
 	if current_player.currEnemy != null:
 		enemy.set_word_state(false)
 
+func _update_enemy_label_positions() -> void:
+	var queue_index := 0
+	for child in current_enemies.get_children():
+		var enemy := child as Enemy
+		if enemy == null or enemy.is_queued_for_deletion():
+			continue
+		enemy.set_queue_position(queue_index)
+		queue_index += 1
+
 # used by gameplay.gd to signal if a wave has been cleared.
 func check_completed_wave() -> void:
 	if active_enemies <= 0 and enemies_to_spawn <= 0:
@@ -72,7 +81,8 @@ func check_completed_wave() -> void:
 func _ready() -> void:
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	current_player.enemy_defeated.connect(_on_enemy_defeated)
-	pass # Replace with function body.
+	current_enemies.child_order_changed.connect(_update_enemy_label_positions, CONNECT_DEFERRED)
+	_update_enemy_label_positions()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

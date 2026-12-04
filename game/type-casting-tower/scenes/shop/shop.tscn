@@ -213,7 +213,7 @@ text = "EQUIP"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=397336307]
 stream = ExtResource("3_7lxhl")
-volume_db = -37.67
+volume_db = -67.67
 
 [node name="previewContainer" type="BoxContainer" parent="." unique_id=49698526]
 layout_mode = 1

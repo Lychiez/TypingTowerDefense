@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bt242uhnxdc3d" path="res://assets/images/TowerSpriteSheet.png" id="6_5i0tg"]
 [ext_resource type="PackedScene" uid="uid://ddj55mj6w515b" path="res://scenes/player/Player.tscn" id="7_otnwt"]
 [ext_resource type="PackedScene" uid="uid://gtbedv7aqoth" path="res://scenes/enemy/enemy.tscn" id="8_4j704"]
+[ext_resource type="Script" uid="uid://dnf6e1v2d4vb8" path="res://scenes/waves/wavecontroller.gd" id="10_4j704"]
 [ext_resource type="Script" uid="uid://bsmwya4r70cxt" path="res://scenes/game/tower.gd" id="11_5v6r0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fffr6"]
@@ -25,7 +26,7 @@ bg_color = Color(1, 1, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcfrx"]
 bg_color = Color(0.21176471, 0.6, 0.25490198, 1)
 
-[node name="Game" type="Control" unique_id=1119010962 node_paths=PackedStringArray("tower", "player")]
+[node name="Game" type="Control" unique_id=1119010962 node_paths=PackedStringArray("tower", "player", "waveController")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,6 +37,7 @@ scale = Vector2(0.92730117, 0.9190501)
 script = ExtResource("1_otnwt")
 tower = NodePath("Tower")
 player = NodePath("player")
+waveController = NodePath("WaveController")
 
 [node name="Clouds" type="TextureRect" parent="." unique_id=1802483545]
 layout_mode = 1
@@ -182,19 +184,12 @@ offset_bottom = 99.0
 text = "Back"
 script = ExtResource("6_4j704")
 
-[node name="EnemySprite" parent="." unique_id=288556815 instance=ExtResource("8_4j704")]
-position = Vector2(726.84045, 544.04)
-scale = Vector2(1, 0.99999994)
-
-[node name="EnemySprite2" parent="." unique_id=838060516 instance=ExtResource("8_4j704")]
-position = Vector2(946.84045, 544.04)
-
-[node name="EnemySprite3" parent="." unique_id=2107329553 instance=ExtResource("8_4j704")]
-position = Vector2(1166.8405, 544.04)
-
 [node name="player" parent="." unique_id=912395618 instance=ExtResource("7_otnwt")]
 position = Vector2(197, 203)
 scale = Vector2(5, 5)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=600136364]
+scale = Vector2(1.0783983, 1.0880797)
 
 [node name="Tower" type="Sprite2D" parent="." unique_id=1871822049]
 position = Vector2(201, 343)
@@ -212,6 +207,19 @@ visible = false
 position = Vector2(-7.3142395, 54.004425)
 scale = Vector2(6.443546, 6.443546)
 shape = SubResource("RectangleShape2D_5v6r0")
+
+[node name="WaveController" type="Node" parent="." unique_id=331894425 node_paths=PackedStringArray("current_player", "spawn_point", "current_enemies")]
+script = ExtResource("10_4j704")
+current_player = NodePath("../player")
+spawn_point = NodePath("../Spawnpoint")
+basic_enemy = ExtResource("8_4j704")
+current_enemies = NodePath("../Enemies")
+
+[node name="SpawnTimer" type="Timer" parent="WaveController" unique_id=1849655182]
+
+[node name="Spawnpoint" type="Marker2D" parent="." unique_id=1238144622]
+position = Vector2(1158.1997, 540.7757)
+scale = Vector2(1.0000001, 0.99999994)
 
 [node name="Streak" type="Label" parent="." unique_id=1159214983]
 custom_minimum_size = Vector2(64, 64)

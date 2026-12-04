@@ -191,6 +191,6 @@ text = "EQUIP"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=397336307]
 stream = ExtResource("3_7lxhl")
-volume_db = -37.67
+volume_db = -67.67
 
 [connection signal="pressed" from="MarginContainer2/VBoxContainer/item #1 button" to="." method="_on_item_1_button_pressed"]

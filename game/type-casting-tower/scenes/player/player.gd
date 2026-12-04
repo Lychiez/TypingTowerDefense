@@ -2,7 +2,9 @@ class_name Player
 extends Node
 
 signal streak_changed(new_streak)
-@export var health = 100
+signal target_selected(locked_target: bool)
+signal enemy_defeated()
+@export var damage := 10
 @export var input: String = ""
 @export var playerData = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
@@ -27,23 +29,23 @@ func _unhandled_input(event: InputEvent) -> void:
 				currEnemy.checkAcc(input)
 			if input.is_empty():
 				currEnemy = null
+				clear_word_states()
 			return
 		elif event.keycode == KEY_ENTER:
 			if currEnemy == null:
 				return
 			if input == currEnemy.currWord:
 				print("Word is correct!")
-				dealDamage(currEnemy)
 				streak += 1
 				streak_changed.emit(streak)
+				dealDamage(currEnemy)
 			else:
 				streak = 0
 				streak_changed.emit(streak)
 			input = ""
-			if currEnemy.health <= 0:
-				currEnemy = null
-			else:
-				currEnemy.checkAcc(input)
+			currEnemy.checkAcc(input)
+			clear_word_states()
+			currEnemy = null
 			return
 		typedChar = char(event.unicode)
 		if currEnemy == null:
@@ -53,6 +55,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			currEnemy.checkAcc(input)
 		get_viewport().set_input_as_handled()
 
+# used by the player to change all the opacities and z_indexes of
+# enemies back to normal.
+func clear_word_states() -> void:
+	var enemies = get_tree().get_nodes_in_group("enemies")
+	for node in enemies:
+		var enemy = node as Enemy
+		enemy.enemyText.modulate.a = 1.0
+		enemy.enemyText.z_index = 1
+		
 # Used to grab enemy for dedicated input
 # When typing a word should only be able to type that one word
 # Unless you backspace fully and input becomes "" again.
@@ -62,15 +73,24 @@ func grabEnemy(currentChar: String) -> void:
 		var enemy = node as Enemy
 		if enemy and enemy.health > 0 and not enemy.is_queued_for_deletion() and enemy.currWord.begins_with(currentChar):
 			currEnemy = enemy
-			return
+			currEnemy.set_word_state(true)
+			target_selected.emit(true)
+			pass
+		else:
+			enemy.set_word_state(false)
 
 func dealDamage(currEnemy: Enemy) -> void:
 	if (currEnemy.health > 0):
-		currEnemy.health -= 50
+		currEnemy.health -= damage
 		currEnemy.currWord = WordClass.wordsList.pick_random()
-	if currEnemy.health <= 0:
+	if (currEnemy.health <= 0):
 		currEnemy.destroy()
+
 		playerData.keys += 1
+
+		enemy_defeated.emit()
+		
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

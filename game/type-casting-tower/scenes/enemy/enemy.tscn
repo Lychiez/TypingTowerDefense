@@ -12,17 +12,6 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_40wdo")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_tjssy")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("4_attack")
 }, {
 "duration": 1.0,
@@ -36,6 +25,17 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_40wdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tjssy")
+}],
+"loop": 1,
+"name": &"default",
 "speed": 5.0
 }]
 

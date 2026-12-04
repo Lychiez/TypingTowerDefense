@@ -4,8 +4,9 @@ extends Node
 signal streak_changed(new_streak)
 @export var health = 100
 @export var input: String = ""
-@export var keys = preload("res://scenes/player/playerData.tres")
+@export var playerData = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
+
 
 
 
@@ -69,7 +70,7 @@ func dealDamage(currEnemy: Enemy) -> void:
 		currEnemy.currWord = WordClass.wordsList.pick_random()
 	if currEnemy.health <= 0:
 		currEnemy.destroy()
-		keys.keys += 1
+		playerData.keys += 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

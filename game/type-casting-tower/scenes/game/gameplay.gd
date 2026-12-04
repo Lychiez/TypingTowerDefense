@@ -14,12 +14,14 @@ var score := 0
 @onready var gameOverBox: MarginContainer = $MarginContainer
 @onready var finalStreak: Label = $"MarginContainer/Game Over Box/Score Display"
 
+
 func _ready() -> void:
 	if playerData.boughtItems != null:
 		for item in playerData.boughtItems.values():
 			if item.equipped == true:
-				item.itemSprite.position = Vector2(215, 165)
-				item.itemSprite.scale = Vector2(0.35, 0.35)
+				item.itemSprite.position = player.position
+				item.itemSprite.position.y -= 50
+				item.itemSprite.scale = Vector2(2, 2)
 				add_child(item.itemSprite)
 	player.streak_changed.connect(_on_streak_changed)
 	tower.destroyed.connect(_on_tower_destroyed)

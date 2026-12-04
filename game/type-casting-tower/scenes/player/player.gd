@@ -85,12 +85,9 @@ func dealDamage(currEnemy: Enemy) -> void:
 		currEnemy.currWord = WordClass.wordsList.pick_random()
 	if (currEnemy.health <= 0):
 		currEnemy.destroy()
-
-		playerData.keys += 1
-
+		playerData.keys +=1
 		enemy_defeated.emit()
 		
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

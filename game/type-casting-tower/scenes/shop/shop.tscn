@@ -26,7 +26,8 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ptf86"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptf86"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ge4d2"]
 
@@ -36,20 +37,41 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyxeh"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ptf86"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp048"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14hpv"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="Theme" id="Theme_ahg1b"]
+
 [node name="Shop" type="Control" unique_id=1048750180]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -1.0
+offset_right = 11.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7lxhl")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=649542799]
+z_index = 1
+custom_minimum_size = Vector2(729, 0)
+layout_mode = 0
+offset_left = 168.28
+offset_top = 287.0
+offset_right = 897.28
+offset_bottom = 494.0
+
+[node name="itemPreview" type="Sprite2D" parent="." unique_id=1932905853]
+z_index = 2
+position = Vector2(516.245, 393.325)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=38584739]
 layout_mode = 0
@@ -133,7 +155,7 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(0, 29)
 layout_mode = 2
 theme_override_constants/outline_size = 1
-theme_override_styles/normal = SubResource("StyleBoxTexture_ptf86")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ptf86")
 theme_override_styles/focus = SubResource("StyleBoxTexture_ge4d2")
 text = "BUY"
 
@@ -193,4 +215,31 @@ text = "EQUIP"
 stream = ExtResource("3_7lxhl")
 volume_db = -37.67
 
+[node name="previewContainer" type="BoxContainer" parent="." unique_id=49698526]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44400004
+anchor_top = 0.60300004
+anchor_right = 0.44400004
+anchor_bottom = 0.60300004
+offset_left = -343.48804
+offset_top = -103.74402
+offset_right = 385.51196
+offset_bottom = 103.25598
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ahg1b")
+
+[connection signal="mouse_entered" from="MarginContainer2/VBoxContainer/item #1 button" to="." method="_on_item_1_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer2/VBoxContainer/item #1 button" to="." method="_on_item_1_button_mouse_exited"]
 [connection signal="pressed" from="MarginContainer2/VBoxContainer/item #1 button" to="." method="_on_item_1_button_pressed"]
+[connection signal="mouse_entered" from="MarginContainer2/VBoxContainer/santaBuyButton" to="." method="_on_santa_buy_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer2/VBoxContainer/santaBuyButton" to="." method="_on_santa_buy_button_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer2/VBoxContainer/crownBuyButton" to="." method="_on_crown_buy_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer2/VBoxContainer/crownBuyButton" to="." method="_on_crown_buy_button_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer3/VBoxContainer/equip button" to="." method="_on_equip_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer3/VBoxContainer/equip button" to="." method="_on_equip_button_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer3/VBoxContainer/santaHatEquipButton" to="." method="_on_santa_hat_equip_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer3/VBoxContainer/santaHatEquipButton" to="." method="_on_santa_hat_equip_button_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer3/VBoxContainer/crownHatEquipButton" to="." method="_on_crown_hat_equip_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer3/VBoxContainer/crownHatEquipButton" to="." method="_on_crown_hat_equip_button_mouse_exited"]

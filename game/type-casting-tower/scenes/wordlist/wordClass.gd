@@ -12,15 +12,14 @@ var usedWords: Dictionary = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var file = FileAccess.open("res://scenes/Wordlist/words_alpha.txt", FileAccess.READ)
-	# Check if the file is open
-	if file.is_open() != true:
-			push_error("Failed to open word file!")
-			return
+	var file = FileAccess.open("res://scenes/wordlist/words_alpha.txt", FileAccess.READ)
+	if file == null:
+		push_error("Failed to open word file: %s" % FileAccess.get_open_error())
+		return
 	while not file.eof_reached():
-		# add words to wordsList, strip_edges() removes tabulars, ie. spaces, tabs, etc.
 		var word = file.get_line().strip_edges()
-		wordsList.append(word)
+		if word != "":
+			wordsList.append(word)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

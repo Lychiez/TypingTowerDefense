@@ -1,6 +1,7 @@
 extends Node
 
 const POPUP_TEXTURE := preload("res://assets/Input Prompts Pixel - Kenny/Tiles/tile_0470.png")
+const KEY_DROP_BONUS := 2
 
 @export var tower: Node
 @export var player: Node
@@ -19,7 +20,8 @@ var _equipped_hat: Sprite2D
 	$"Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs/Buff2",
 	$"Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs/Buff3",
 ]
-@onready var streakBox: Label = $Streak
+@onready var stats_label: Label = $StatsRow/Stats
+@onready var enemy_stats_label: Label = $"StatsRow/Enemy Stats"
 @onready var gameOverBox: MarginContainer = $MarginContainer
 @onready var finalStreak: Label = $"MarginContainer/Game Over Box/Score Display"
 
@@ -33,9 +35,12 @@ func _ready() -> void:
 		buffs[i].pressed.connect(on_buff_selected.bind(i))
 	waveController.enemy_spawned.connect(_on_enemy_spawned)
 	waveController.wave_cleared.connect(_on_wave_cleared)
+	waveController.enemy_stats_changed.connect(_update_enemy_stats_label)
 	player.streak_changed.connect(_on_streak_changed)
+	player.enemy_defeated.connect(_update_stats_label)
 	tower.destroyed.connect(_on_tower_destroyed)
 	tower.receiveEnemyAttack.connect(_on_enemy_hit)
+	_update_stats_label()
 	waveController.start_wave(2);
 
 func _update_equipped_hat(item: Item) -> void:
@@ -77,6 +82,7 @@ func _on_wave_cleared() -> void:
 func choose_buffs() -> void:
 	buffOverlay.show()
 	get_tree().paused
+	var stat_upgrade := _stat_upgrade_amount()
 	var BuffsToLink = 2
 	var prevBuff = 0
 	while (BuffsToLink >= 0):
@@ -85,16 +91,16 @@ func choose_buffs() -> void:
 			buff = randi_range(0, 3)
 		match buff:
 			0:
-				buffs[BuffsToLink].text = ("Upgrade damage by %d" % (5 * waveController.wave))
+				buffs[BuffsToLink].text = "Upgrade damage by %d" % stat_upgrade
 				currBuffs[BuffsToLink] = listOfBuffs[0]
 			1:
-				buffs[BuffsToLink].text = "Upgrade Tower Health by %d" % (5 * waveController.wave)
+				buffs[BuffsToLink].text = "Upgrade Tower Health by %d" % stat_upgrade
 				currBuffs[BuffsToLink] = listOfBuffs[1]
 			2:
 				buffs[BuffsToLink].text = "Slow The Enemies Down!"
 				currBuffs[BuffsToLink] = listOfBuffs[2]
 			3:
-				buffs[BuffsToLink].text = "Increase Key Drops by %d" % (2)
+				buffs[BuffsToLink].text = "Increase Key Drops by %d" % KEY_DROP_BONUS
 				currBuffs[BuffsToLink] = listOfBuffs[3]
 		BuffsToLink -= 1
 		prevBuff = buff
@@ -105,19 +111,24 @@ func on_buff_selected(choice: int) -> void:
 	get_tree().paused = false
 	waveController.start_wave(2 + (waveController.wave + 1))
 
+func _stat_upgrade_amount() -> int:
+	return 5 * waveController.wave
+
 func apply_buffs(buffChoice: String) -> void:
 	match buffChoice:
 		listOfBuffs[0]:
-			player.damage += (5 + waveController.wave)
+			player.damage += _stat_upgrade_amount()
 		listOfBuffs[1]:
-			tower.health += (5 + waveController.wave)
+			tower.health += _stat_upgrade_amount()
 			tower.updateAppearance()
 		listOfBuffs[2]:
 			waveController.enemy_speed_modifier += 10
 		listOfBuffs[3]:
-			player.keyModifier += 2
+			player.keyModifier += KEY_DROP_BONUS
+	_update_stats_label()
 
 func _on_enemy_hit() -> void:
+	_update_stats_label()
 	waveController.active_enemies -= 1
 	waveController.check_completed_wave()
 
@@ -137,7 +148,18 @@ func _on_enemy_death(deathPosition: Vector2i, enemyDamage: int) -> void:
 
 func _on_streak_changed(newStreak: int) -> void:
 	streak = newStreak
-	streakBox.text = "Streak: %d" % streak
+	_update_stats_label()
+
+func _update_stats_label() -> void:
+	stats_label.text = "Player\nStreak: %d\nHealth: %d\nDamage: %d\nKeys: %d" % [
+		streak, tower.health, player.damage, PlayerData.profile.keys
+	]
+
+func _update_enemy_stats_label() -> void:
+	var stats := waveController.get_basic_enemy_stats()
+	enemy_stats_label.text = "Enemy\nWave Number: %d\nSpeed: %d\nDamage: %d\nTotal Health: %d" % [
+		waveController.wave, stats["speed"], stats["damage"], stats["health"]
+	]
 
 func _on_tower_destroyed() -> void:
 	_finish_session()

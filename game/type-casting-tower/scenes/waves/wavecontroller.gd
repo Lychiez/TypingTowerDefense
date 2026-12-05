@@ -2,6 +2,7 @@ class_name waveController
 extends Node
 
 signal wave_cleared()
+signal enemy_stats_changed()
 signal enemy_spawned(enemy: Enemy)
 
 @export var current_player: Node2D
@@ -11,7 +12,10 @@ signal enemy_spawned(enemy: Enemy)
 @export var spawn_interval = 3.0
 @onready var spawn_timer: Timer = $SpawnTimer
 
-var enemy_speed_modifier := 1
+var enemy_speed_modifier := 1:
+	set(value):
+		enemy_speed_modifier = value
+		enemy_stats_changed.emit()
 var enemies_to_spawn := 0
 var active_enemies := 0
 var wave := 0
@@ -21,7 +25,14 @@ func start_wave(count: int) -> void:
 	spawn_timer.wait_time = spawn_interval
 	spawn_timer.start()
 	wave += 1
-	pass
+	enemy_stats_changed.emit()
+
+func get_basic_enemy_stats() -> Dictionary[String, int]:
+	return {
+		"speed": 30 + int(5 * wave) - enemy_speed_modifier,
+		"damage": 10,
+		"health": 20 + ((5 * wave) / 2),
+	}
 
 func _on_spawn_timer_timeout() -> void:
 	if enemies_to_spawn <= 0:
@@ -42,12 +53,10 @@ func spawn_enemy(enemyType: String) -> void:
 	match enemyType:
 		"basic":
 			enemy = basic_enemy.instantiate()
-			enemy.health = 20 + ((5 * wave) / 2)
-			# damage is static, I don't really think 
-			# scalable damage by wave is balanced nor fun.
-			# difficulty will change through the speed of the enemy.
-			enemy.damage = 10
-			enemy.speed = 30 + int(5 * wave) - enemy_speed_modifier
+			var stats := get_basic_enemy_stats()
+			enemy.health = stats["health"]
+			enemy.damage = stats["damage"]
+			enemy.speed = stats["speed"]
 			enemy.max_word_length = clampi(
 				WordClass.STARTING_MAX_LENGTH + wave - 1,
 				WordClass.STARTING_MAX_LENGTH,

@@ -15,11 +15,19 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fffr6"]
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gq1x7"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 1, 1, 1)
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5v6r0"]
 size = Vector2(46.217644, 168.25226)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gq1x7"]
-bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Theme" id="Theme_dfoqs"]
 
@@ -186,6 +194,48 @@ offset_bottom = 99.0
 text = "Back"
 script = ExtResource("6_4j704")
 
+[node name="StatsRow" type="HBoxContainer" parent="." unique_id=1816983248]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -275.2622
+offset_top = 16.3212
+offset_right = 68.73779
+offset_bottom = 208.3212
+grow_horizontal = 0
+theme_override_constants/separation = 20
+
+[node name="Stats" type="Label" parent="StatsRow" unique_id=1159214983]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_gq1x7")
+text = "Player
+Streak: 0
+Health: 100
+Damage: 10
+Keys: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Enemy Stats" type="Label" parent="StatsRow" unique_id=114299973]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_gq1x7")
+text = "Enemy
+Wave Number: 1
+Speed: 34
+Damage: 10
+Total Health: 22"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="player" parent="." unique_id=912395618 instance=ExtResource("7_otnwt")]
 position = Vector2(206.615, 203)
 scale = Vector2(5, 5)
@@ -224,20 +274,6 @@ current_enemies = NodePath("../Enemies")
 [node name="Spawnpoint" type="Marker2D" parent="." unique_id=1238144622]
 position = Vector2(1158.1997, 540.7757)
 scale = Vector2(1.0000001, 0.99999994)
-
-[node name="Streak" type="Label" parent="." unique_id=1159214983]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 0
-offset_left = 1024.4784
-offset_top = 45.699352
-offset_right = 1174.4784
-offset_bottom = 109.699356
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_gq1x7")
-text = "Streak: 0"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=646993981]
 visible = false

@@ -9,7 +9,7 @@ signal enemy_defeated()
 @export var playerData = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
 @export var session: int = 0
-
+@export var keyModifier: int = 1
 
 
 var streak = 0
@@ -85,7 +85,8 @@ func dealDamage(currEnemy: Enemy) -> void:
 		currEnemy.currWord = WordClass.wordsList.pick_random()
 	if (currEnemy.health <= 0):
 		currEnemy.destroy()
-		playerData.keys +=1
+		playerData.keys += keyModifier
+		print("+%d key" % keyModifier)
 		enemy_defeated.emit()
 		
 func incrementSession()->void:

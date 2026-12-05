@@ -12,6 +12,7 @@ signal enemy_spawned(enemy: Enemy)
 @export var spawn_interval = 3.0
 @onready var spawn_timer: Timer = $SpawnTimer
 
+var enemy_speed_modifier := 1
 var enemies_to_spawn := 0
 var active_enemies := 0
 var wave := 0
@@ -47,7 +48,7 @@ func spawn_enemy(enemyType: String) -> void:
 			# scalable damage by wave is balanced nor fun.
 			# difficulty will change through the speed of the enemy.
 			enemy.damage = 10
-			enemy.speed = 30 + int(5 * wave)
+			enemy.speed = 30 + int(5 * wave) - enemy_speed_modifier
 			enemy.set_word()
 	if spawn_point != null and enemy != null:
 		# set the enemies position to the spawn point position before 

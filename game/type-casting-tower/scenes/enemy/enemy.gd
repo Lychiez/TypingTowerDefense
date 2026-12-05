@@ -65,7 +65,6 @@ func checkAcc(input: String) -> void:
 func destroy() -> void:
 	if health <= 0:
 		visible = false
-		print("+1 key")
 		enemyDeath.emit(global_position, damage)
 		queue_free()
 		print("signal emitted!")

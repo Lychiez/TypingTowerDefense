@@ -9,7 +9,13 @@ const POPUP_TEXTURE := preload("res://assets/Input Prompts Pixel - Kenny/Tiles/t
 var sessionEnded := false
 var streak := 0
 var score := 0
+const listOfBuffs := ["Upgrade Damage", "Upgrade Health", "Slow Down The Monsters", "Increase Key Drops"]
+var currBuffs := [null, null, null]
 
+@onready var buffOverlay: PanelContainer = $"Buffs Screen"
+@onready var buffs: Array[Button] = [$"Buffs Screen/MarginContainer/VBoxContainer/Buffs/Buff1", 
+$"Buffs Screen/MarginContainer/VBoxContainer/Buffs/Buff2", 
+$"Buffs Screen/MarginContainer/VBoxContainer/Buffs/Buff3"]
 @onready var playerData = preload("res://scenes/player/playerData.tres")
 @onready var streakBox: Label = $Streak
 @onready var gameOverBox: MarginContainer = $MarginContainer
@@ -24,17 +30,68 @@ func _ready() -> void:
 				hat.position = player.position + Vector2(0, -50)
 				hat.scale = Vector2(2, 2)
 				add_child(hat)
+	# Hide the buffOverlay
+	buffOverlay.hide()
+	for i in range(buffs.size()):
+		buffs[i].pressed.connect(on_buff_selected.bind(i))
 	waveController.enemy_spawned.connect(_on_enemy_spawned)
 	waveController.wave_cleared.connect(_on_wave_cleared)
 	player.streak_changed.connect(_on_streak_changed)
 	tower.destroyed.connect(_on_tower_destroyed)
+	tower.receiveEnemyAttack.connect(_on_enemy_hit)
 	waveController.start_wave(2);
 
 func _on_enemy_spawned(enemyNode: Enemy) -> void:
 	enemyNode.enemyDeath.connect(_on_enemy_death)
 
 func _on_wave_cleared() -> void:
-	_finish_session()
+	choose_buffs()
+
+func choose_buffs() -> void:
+	buffOverlay.show()
+	get_tree().paused
+	var BuffsToLink = 2
+	var prevBuff = 0
+	while (BuffsToLink >= 0):
+		var buff = randi_range(0, 3)
+		while (currBuffs.has(listOfBuffs[buff])):
+			buff = randi_range(0, 3)
+		match buff:
+			0:
+				buffs[BuffsToLink].text = ("Upgrade damage by %d" % (5 * waveController.wave))
+				currBuffs[BuffsToLink] = listOfBuffs[0]
+			1:
+				buffs[BuffsToLink].text = "Upgrade Tower Health by %d" % (5 * waveController.wave)
+				currBuffs[BuffsToLink] = listOfBuffs[1]
+			2:
+				buffs[BuffsToLink].text = "Slow The Enemies Down!"
+				currBuffs[BuffsToLink] = listOfBuffs[2]
+			3:
+				buffs[BuffsToLink].text = "Increase Key Drops by %d" % (2)
+				currBuffs[BuffsToLink] = listOfBuffs[3]
+		BuffsToLink -= 1
+		prevBuff = buff
+
+func on_buff_selected(choice: int) -> void:
+	apply_buffs(currBuffs[choice])
+	buffOverlay.hide()
+	get_tree().paused = false
+	waveController.start_wave(2 + (waveController.wave + 1))
+
+func apply_buffs(buffChoice: String) -> void:
+	match buffChoice:
+		listOfBuffs[0]:
+			player.damage += 5 * waveController.wave
+		listOfBuffs[1]:
+			tower.health += 5 * waveController.wave
+		listOfBuffs[2]:
+			waveController.enemy_speed_modifier += 1
+		listOfBuffs[3]:
+			player.keyModifier += 2
+
+func _on_enemy_hit() -> void:
+	waveController.active_enemies -= 1
+	waveController.check_completed_wave()
 
 func _on_enemy_death(deathPosition: Vector2i, enemyDamage: int) -> void:
 	if (enemyDamage > 10):
@@ -68,7 +125,7 @@ func _finish_session() -> void:
 			enemyNode.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 	var final_score := score + streak
 	finalStreak.text = "Final Score:\n%d" % final_score
-	var save_error := ScoreManager.saveScore(final_score)
+	var save_error: Error = ScoreManager.saveScore(final_score)
 	if save_error != OK:
 		push_warning("Could not save high score: %s" % error_string(save_error))
 	gameOverBox.show()

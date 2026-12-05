@@ -185,13 +185,14 @@ text = "Back"
 script = ExtResource("6_4j704")
 
 [node name="player" parent="." unique_id=912395618 instance=ExtResource("7_otnwt")]
-position = Vector2(197, 203)
+position = Vector2(206.615, 203)
 scale = Vector2(5, 5)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=600136364]
 scale = Vector2(1.0783983, 1.0880797)
 
 [node name="Tower" type="Sprite2D" parent="." unique_id=1871822049]
+z_index = 1
 position = Vector2(201, 343)
 scale = Vector2(0.7206087, 0.7206087)
 texture = ExtResource("6_5i0tg")

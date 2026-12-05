@@ -21,8 +21,29 @@ func _ready() -> void:
 		for item in playerData.boughtItems.values():
 			if item.equipped and is_instance_valid(item.itemSprite):
 				var hat := item.itemSprite.duplicate() as Sprite2D
-				hat.position = player.position + Vector2(0, -50)
-				hat.scale = Vector2(2, 2)
+				hat.position = player.position
+				hat.z_index = 0
+				match item.itemName:
+					"TopHat":
+						hat.position.y = player.position.y - 41
+						hat.position.x = player.position.x - 7
+						hat.rotation_degrees -= 10
+						hat.scale = Vector2(0.35, 0.35)
+						print("item equipped is tophat")
+					"ShadesHat":
+						hat.flip_h = true
+						hat.position.y = player.position.y - 18
+						hat.position.x = player.position.x - 2
+						hat.scale = Vector2(0.4, 0.4)
+						print("item equipped is santa hat")
+					"CrownHat":
+						hat.flip_h = true
+						hat.position.y = player.position.y - 36
+						hat.position.x = player.position.x - 5
+						hat.rotation_degrees -= 10
+						hat.scale = Vector2(0.45, 0.45)
+						print("item equipped is santa hat")
+				hat.name = "hatNode"
 				add_child(hat)
 	waveController.enemy_spawned.connect(_on_enemy_spawned)
 	waveController.wave_cleared.connect(_on_wave_cleared)
@@ -55,6 +76,9 @@ func _on_streak_changed(newStreak: int) -> void:
 	streakBox.text = "Streak: %d" % streak
 
 func _on_tower_destroyed() -> void:
+	player.visible = false
+	var hat = get_tree().current_scene.find_child("hatNode", true, false)
+	hat.visible = false
 	_finish_session()
 
 

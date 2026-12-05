@@ -10,7 +10,11 @@ signal enemy_defeated()
 @export var score: int = 0
 @export var session: int = 0
 
+# player sprite
+@onready var player = $"AnimatedSprite2D"
 
+# fireball animated sprite
+@onready var fireball = $"fireball attack"
 
 var streak = 0
 var currEnemy: Enemy = null
@@ -80,6 +84,11 @@ func grabEnemy(currentChar: String) -> void:
 			enemy.set_word_state(false)
 
 func dealDamage(currEnemy: Enemy) -> void:
+	# play attack animations
+	player.play("wizard attack")
+	fireball.visible = true
+	fireball.global_position = currEnemy.Sprite.global_position
+	fireball.play("fireball explosion")
 	if (currEnemy.health > 0):
 		currEnemy.health -= damage
 		currEnemy.currWord = WordClass.wordsList.pick_random()
@@ -87,15 +96,22 @@ func dealDamage(currEnemy: Enemy) -> void:
 		currEnemy.destroy()
 		playerData.keys +=1
 		enemy_defeated.emit()
-		
+	# player.play("wizard standing")
 func incrementSession()->void:
 	session += 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	player.play("wizard standing")
+	fireball.visible = false
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	player.play("wizard standing")
+	pass # Replace with function body.

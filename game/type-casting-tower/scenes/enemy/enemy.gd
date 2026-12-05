@@ -55,7 +55,7 @@ func checkAcc(input: String) -> void:
 		var letter_color := Color.WHITE
 		if i < input.length():
 			if input[i] == currWord[i]:
-				letter_color = Color.GREEN
+				letter_color = Color.DARK_GREEN
 			else:
 				letter_color = Color.RED
 		enemyText.push_color(letter_color)

@@ -6,7 +6,6 @@ signal target_selected(locked_target: bool)
 signal enemy_defeated()
 @export var damage := 10
 @export var input: String = ""
-@export var playerData = preload("res://scenes/player/playerData.tres")
 @export var score: int = 0
 @export var session: int = 0
 @export var keyModifier: int = 1
@@ -60,14 +59,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			currEnemy.checkAcc(input)
 		get_viewport().set_input_as_handled()
 
-# used by the player to change all the opacities and z_indexes of
-# enemies back to normal.
+# Restore the normal draw order after clearing the selected word.
 func clear_word_states() -> void:
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	for node in enemies:
 		var enemy = node as Enemy
-		enemy.enemyText.modulate.a = 1.0
-		enemy.enemyText.z_index = 1
+		enemy.set_word_state(false)
 		
 # Used to grab enemy for dedicated input
 # When typing a word should only be able to type that one word
@@ -95,7 +92,7 @@ func dealDamage(currEnemy: Enemy) -> void:
 		currEnemy.currWord = WordClass.wordsList.pick_random()
 	if (currEnemy.health <= 0):
 		currEnemy.destroy()
-		playerData.keys += keyModifier
+		PlayerData.profile.add_keys(keyModifier)
 		print("+%d key" % keyModifier)
 		enemy_defeated.emit()
 	# player.play("wizard standing")

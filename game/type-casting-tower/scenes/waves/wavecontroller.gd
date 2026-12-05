@@ -43,7 +43,7 @@ func spawn_enemy(enemyType: String) -> void:
 	match enemyType:
 		"basic":
 			enemy = basic_enemy.instantiate()
-			enemy.health = 20 + int(10 * wave)
+			enemy.health = 20
 			# damage is static, I don't really think 
 			# scalable damage by wave is balanced nor fun.
 			# difficulty will change through the speed of the enemy.
@@ -57,10 +57,6 @@ func spawn_enemy(enemyType: String) -> void:
 	active_enemies += 1
 	current_enemies.add_child(enemy)
 	enemy_spawned.emit(enemy)
-	# line sets the opacity of the spawning enemies to come in as darkened
-	# if there is already a word being typed
-	if current_player.currEnemy != null:
-		enemy.set_word_state(false)
 
 func _update_enemy_label_positions() -> void:
 	var queue_index := 0

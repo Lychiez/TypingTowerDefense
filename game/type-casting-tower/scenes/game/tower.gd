@@ -8,17 +8,32 @@ var health = 100
 @export var two_lives := Rect2(507, 5, 345, 867)
 @export var one_lives := Rect2(887, 31, 345, 867)
 @export var no_lives := Rect2(1274, 42, 345, 867)
+@export var player: Node2D
+@export var one_life_player_offset := Vector2(35, -30)
+@export var no_lives_player_offset := Vector2(-20, 200)
+
+var _player_start_position := Vector2.ZERO
+
+func _ready() -> void:
+	if is_instance_valid(player):
+		_player_start_position = player.position
+	updateAppearance()
 
 func updateAppearance() -> void:
 	region_enabled = true
+	var player_offset := Vector2.ZERO
 	if health >= 75:
 		region_rect = three_lives
 	elif health >= 50:
 		region_rect = two_lives
 	elif health >= 25:
 		region_rect = one_lives
+		player_offset = one_life_player_offset
 	else:
 		region_rect = no_lives
+		player_offset = no_lives_player_offset
+	if is_instance_valid(player):
+		player.position = _player_start_position + player_offset
 
 func getHealth() -> int:
 	return health

@@ -25,15 +25,9 @@ func set_queue_position(queue_index: int) -> void:
 	var lift := LABEL_LIFT if queue_index % 2 == 1 else 0.0
 	enemyText.position.y = _label_base_y - lift
 
-# used by player to set opacity and layering of enemies to make it easy to see
-# which word is being typed.
+# Draw the selected word above the other enemy labels.
 func set_word_state(is_target: bool) -> void:
-	if is_target == true:
-		enemyText.modulate.a = 1.0
-		enemyText.z_index = 10
-	else:
-		enemyText.modulate.a = 0.5
-		enemyText.z_index = 1
+	enemyText.z_index = 10 if is_target else 1
 
 func clear_word_states() -> void:
 	var enemies = get_tree().get_nodes_in_group("enemies")
@@ -55,7 +49,7 @@ func checkAcc(input: String) -> void:
 		var letter_color := Color.WHITE
 		if i < input.length():
 			if input[i] == currWord[i]:
-				letter_color = Color.DARK_GREEN
+				letter_color = Color.GREEN_YELLOW
 			else:
 				letter_color = Color.RED
 		enemyText.push_color(letter_color)
@@ -79,6 +73,7 @@ func _ready() -> void:
 	# The rich text label should be set when the enemy enters the scene tree
 	# To avoid null errors, from accessing it before its been instantiated.
 	enemyText.text = currWord
+	set_word_state(false)
 	Sprite.play("default")
 
 # _process will mainly be used for loading and for animating the sprites frames.

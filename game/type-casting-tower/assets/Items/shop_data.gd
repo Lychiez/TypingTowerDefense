@@ -3,5 +3,4 @@ extends Resource
 @export var itemName: String = "item 1"
 @export var itemCost: int = 2
 @export var bought: bool = false
-@export var equipped : bool = false
-var itemSprite: Sprite2D
+@export var texture: Texture2D

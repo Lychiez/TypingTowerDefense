@@ -4,13 +4,12 @@ extends Control
 @onready var itemBuyList : VBoxContainer = $"MarginContainer2/VBoxContainer"
 @onready var itemEquipList : VBoxContainer = $"MarginContainer3/VBoxContainer"
 @onready var music: AudioStreamPlayer = $AudioStreamPlayer
-@onready var playerData = preload("res://scenes/player/playerData.tres")
+@onready var playerData = PlayerData.profile
 
 # shop item labels (in order they apepar on screen)
 @onready 	var keysLabel: Label = $keys_label
 
 # Buy buttons (in order they appear on screen)
-@onready	var ItemButton: Button = $"MarginContainer2/VBoxContainer/item #1 button"
 @onready var shadesBuyButton: Button = $"MarginContainer2/VBoxContainer/shadesBuyButton"
 @onready var crownBuyButton: Button = $"MarginContainer2/VBoxContainer/crownBuyButton"
 
@@ -28,10 +27,10 @@ extends Control
 func _ready() -> void:
 	music.play(MusicState.shop_music_position)
 	# connect buy and equip button signals to their respective functions
-	equipButton.pressed.connect(_on_equip_button_pressed.bind(equipButton))
-	shadesBuyButton.pressed.connect(_on_shades_buy_button_pressed.bind(shadesBuyButton))
+	equipButton.pressed.connect(_on_equip_button_pressed)
+	shadesBuyButton.pressed.connect(_on_shades_buy_button_pressed)
 	shadesEquipButton.pressed.connect(_on_shades_hat_equip_button_pressed)
-	crownBuyButton.pressed.connect(_on_crown_buy_button_pressed.bind(crownBuyButton))
+	crownBuyButton.pressed.connect(_on_crown_buy_button_pressed)
 	crownEquipButton.pressed.connect(_on_crown_hat_equip_button_pressed)
 	# check for bought items
 	refreshListings()
@@ -60,7 +59,7 @@ func refreshListings() -> void:
 			child.disabled = true # cant equip items we haven't bought yet
 			child.visible = true
 			child.modulate.a = 0.0
-		elif exists.equipped == true :
+		elif playerData.equipped == exists:
 			print("Item bought and equipped")
 			child.modulate.a = 1.0
 			child.disabled = false
@@ -70,7 +69,7 @@ func refreshListings() -> void:
 			equipStyle.border_color = Color.WHITE
 			equipStyle.bg_color = Color(0,0,0,1.0)
 			child.add_theme_stylebox_override("normal", equipStyle)
-		elif exists.equipped == false :
+		else:
 			print("Item bought but not equipped")
 			child.modulate.a = 1.0
 			child.disabled = false
@@ -86,96 +85,32 @@ func _process(_delta: float) -> void:
 	
 
 func _on_item_1_button_pressed() -> void:
-	if playerData.keys >= 25:
-		playerData.keys -= 25
-		ItemButton.disabled = true
-		ItemButton.text = "BOUGHT!"
-		var item1: Item = Item.new()
-		item1.bought = true
-		item1.equipped = false
-		item1.itemName = itemNames[0]
-		item1.itemSprite = Sprite2D.new() # create sprite for hat
-		item1.itemSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat19.png") # load texture image
-		playerData.boughtItems.set(itemNames[0], item1)
-		print("successfully inserted into dict!")
-		refreshListings()	
-	pass
+	if playerData.buy_cosmetic(itemNames[0]):
+		refreshListings()
 
-func _on_equip_button_pressed (button: Button) -> void :
-	var item = playerData.boughtItems.get(itemNames[0])
-	if  item.equipped == true:
-		item.equipped = false
-	else:
-			item.equipped = true
-			for boughtItem in playerData.boughtItems.values():
-				if boughtItem.itemName != itemNames[0]:
-					boughtItem.equipped = false
+func _on_equip_button_pressed() -> void:
+	playerData.toggle_cosmetic(itemNames[0])
 	refreshListings()
-	pass
 
-
-func _on_shades_buy_button_pressed(button: Button) -> void:
-	if playerData.keys >= 100:
-		playerData.keys -= 100
-		button.disabled = true
-		button.text = "BOUGHT!"
-		var item : Item = Item.new()
-		item.bought = true
-		item.equipped = false
-		item.itemName = itemNames[1]
-		item.itemSprite = Sprite2D.new()
-		item.itemSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat10.png")
-		playerData.boughtItems.set(itemNames[1], item)
-		print("successfully inserted into dict!")
-		refreshListings()	
-		
-	pass
-
+func _on_shades_buy_button_pressed() -> void:
+	if playerData.buy_cosmetic(itemNames[1]):
+		refreshListings()
 
 func _on_shades_hat_equip_button_pressed() -> void:
-	var item = playerData.boughtItems.get(itemNames[1])
-	if item.equipped == true:
-		item.equipped = false
-	else:
-		item.equipped = true
-		for boughtItem in playerData.boughtItems.values():
-			if boughtItem.itemName != itemNames[1]:
-				boughtItem.equipped = false
+	playerData.toggle_cosmetic(itemNames[1])
 	refreshListings()
-	pass # Replace with function body.
 
-
-func _on_crown_buy_button_pressed(button: Button) -> void:
-	if playerData.keys >= 250:
-		playerData.keys -= 250
-		button.disabled = true
-		button.text = "BOUGHT!"
-		var item : Item = Item.new()
-		item.bought = true
-		item.equipped = false
-		item.itemName = itemNames[2]
-		item.itemSprite = Sprite2D.new()
-		item.itemSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat11.png")
-		playerData.boughtItems.set(itemNames[2], item)
+func _on_crown_buy_button_pressed() -> void:
+	if playerData.buy_cosmetic(itemNames[2]):
 		refreshListings()
-	pass # Replace with function body.
-
 
 func _on_crown_hat_equip_button_pressed() -> void:
-	var item = playerData.boughtItems.get(itemNames[2])
-	if item.equipped == true:
-		item.equipped = false
-	else:
-		item.equipped = true
-		for boughtItem in playerData.boughtItems.values():
-			if boughtItem.itemName != itemNames[2]:
-				boughtItem.equipped = false
+	playerData.toggle_cosmetic(itemNames[2])
 	refreshListings()
-	pass # Replace with function body.
 
 # when mouse is hovering the top hat buy button
 func _on_item_1_button_mouse_entered() -> void:
-	itemPrevSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat19.png")
+	itemPrevSprite.texture = playerData.get_cosmetic_texture(itemNames[0])
 	itemPrevSprite.visible = true
 	pass # Replace with function body.
 
@@ -186,7 +121,7 @@ func _on_item_1_button_mouse_exited() -> void:
 
 # when mouse is hovering santa hat button
 func _on_santa_buy_button_mouse_entered() -> void:
-	itemPrevSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat10.png")
+	itemPrevSprite.texture = playerData.get_cosmetic_texture(itemNames[1])
 	itemPrevSprite.visible = true
 	pass # Replace with function body.
 
@@ -197,7 +132,7 @@ func _on_santa_buy_button_mouse_exited() -> void:
 
 # when mouse hovers crown buy button
 func _on_crown_buy_button_mouse_entered() -> void:
-	itemPrevSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat11.png")
+	itemPrevSprite.texture = playerData.get_cosmetic_texture(itemNames[2])
 	itemPrevSprite.visible = true
 	pass # Replace with function body.
 
@@ -210,11 +145,11 @@ func _on_crown_buy_button_mouse_exited() -> void:
 func _on_equip_button_mouse_entered() -> void:
 	var item : Item = playerData.boughtItems.get(itemNames[0])
 	if item != null:	
-		if item.equipped:
+		if playerData.equipped == item:
 			equipButton.add_theme_stylebox_override("hover", equipStyle)
 		else:
 			equipButton.remove_theme_stylebox_override("hover")
-	itemPrevSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat19.png")
+	itemPrevSprite.texture = playerData.get_cosmetic_texture(itemNames[0])
 	itemPrevSprite.visible = true
 	pass # Replace with function body.
 
@@ -228,11 +163,11 @@ func _on_equip_button_mouse_exited() -> void:
 func _on_crown_hat_equip_button_mouse_entered() -> void:
 	var item : Item = playerData.boughtItems.get(itemNames[2])
 	if item != null:	
-		if item.equipped:
+		if playerData.equipped == item:
 			crownEquipButton.add_theme_stylebox_override("hover", equipStyle)
 		else:
 			crownEquipButton.remove_theme_stylebox_override("hover")
-	itemPrevSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat11.png")
+	itemPrevSprite.texture = playerData.get_cosmetic_texture(itemNames[2])
 	itemPrevSprite.visible = true
 	pass # Replace with function body.
 
@@ -245,11 +180,11 @@ func _on_crown_hat_equip_button_mouse_exited() -> void:
 func _on_shades_hat_equip_button_mouse_entered() -> void:
 	var item : Item = playerData.boughtItems.get(itemNames[1])
 	if item != null:	
-		if item.equipped:
+		if playerData.equipped == item:
 			shadesEquipButton.add_theme_stylebox_override("hover", equipStyle)
 		else:
 			shadesEquipButton.remove_theme_stylebox_override("hover")
-	itemPrevSprite.texture = load("res://assets/Items/Pixel Hats Pack/Large Size/hat10.png")
+	itemPrevSprite.texture = playerData.get_cosmetic_texture(itemNames[1])
 	itemPrevSprite.visible = true
 	pass # Replace with function body.
 

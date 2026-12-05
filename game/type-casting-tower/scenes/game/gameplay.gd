@@ -13,44 +13,39 @@ const listOfBuffs := ["Upgrade Damage", "Upgrade Health", "Slow Down The Monster
 var currBuffs := [null, null, null]
 
 @onready var buffOverlay: PanelContainer = $"Buffs Screen"
-@onready var buffs: Array[Button] = [$"Buffs Screen/MarginContainer/VBoxContainer/Buffs/Buff1", 
-$"Buffs Screen/MarginContainer/VBoxContainer/Buffs/Buff2", 
-$"Buffs Screen/MarginContainer/VBoxContainer/Buffs/Buff3"]
-@onready var playerData = preload("res://scenes/player/playerData.tres")
+@onready var buffs: Array[Button] = [
+	$"Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs/Buff1",
+	$"Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs/Buff2",
+	$"Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs/Buff3",
+]
 @onready var streakBox: Label = $Streak
 @onready var gameOverBox: MarginContainer = $MarginContainer
 @onready var finalStreak: Label = $"MarginContainer/Game Over Box/Score Display"
 
 
 func _ready() -> void:
-	if playerData.boughtItems != null:
-		for item in playerData.boughtItems.values():
-			if item.equipped and is_instance_valid(item.itemSprite):
-				var hat := item.itemSprite.duplicate() as Sprite2D
-				hat.position = player.position
-				hat.z_index = 0
-				match item.itemName:
-					"TopHat":
-						hat.position.y = player.position.y - 41
-						hat.position.x = player.position.x - 7
-						hat.rotation_degrees -= 10
-						hat.scale = Vector2(0.35, 0.35)
-						print("item equipped is tophat")
-					"ShadesHat":
-						hat.flip_h = true
-						hat.position.y = player.position.y - 18
-						hat.position.x = player.position.x - 2
-						hat.scale = Vector2(0.4, 0.4)
-						print("item equipped is santa hat")
-					"CrownHat":
-						hat.flip_h = true
-						hat.position.y = player.position.y - 36
-						hat.position.x = player.position.x - 5
-						hat.rotation_degrees -= 10
-						hat.scale = Vector2(0.45, 0.45)
-						print("item equipped is santa hat")
-				hat.name = "hatNode"
-				add_child(hat)
+	var item: Item = PlayerData.profile.equipped
+	if item != null:
+		var hat := Sprite2D.new()
+		hat.texture = item.texture
+		hat.position = player.position
+		match item.itemName:
+			"TopHat":
+				hat.position += Vector2(-7, -41)
+				hat.rotation_degrees = -10
+				hat.scale = Vector2(0.35, 0.35)
+			"ShadesHat":
+				hat.flip_h = true
+				hat.position += Vector2(-2, -18)
+				hat.scale = Vector2(0.4, 0.4)
+			"CrownHat":
+				hat.flip_h = true
+				hat.position += Vector2(-5, -36)
+				hat.rotation_degrees = -10
+				hat.scale = Vector2(0.45, 0.45)
+		hat.name = "hatNode"
+		add_child(hat)
+		hat.reparent(player)
 	# Hide the buffOverlay
 	buffOverlay.hide()
 	for i in range(buffs.size()):
@@ -105,6 +100,7 @@ func apply_buffs(buffChoice: String) -> void:
 			player.damage += 5 * waveController.wave
 		listOfBuffs[1]:
 			tower.health += 5 * waveController.wave
+			tower.updateAppearance()
 		listOfBuffs[2]:
 			waveController.enemy_speed_modifier += 1
 		listOfBuffs[3]:
@@ -133,9 +129,6 @@ func _on_streak_changed(newStreak: int) -> void:
 	streakBox.text = "Streak: %d" % streak
 
 func _on_tower_destroyed() -> void:
-	player.visible = false
-	var hat = get_tree().current_scene.find_child("hatNode", true, false)
-	hat.visible = false
 	_finish_session()
 
 

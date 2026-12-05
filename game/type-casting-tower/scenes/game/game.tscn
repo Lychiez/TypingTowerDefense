@@ -65,6 +65,7 @@ scale = Vector2(0.83960974, 0.9465891)
 texture = ExtResource("2_lfrn8")
 
 [node name="Grass background" type="TextureRect" parent="." unique_id=2117250427]
+modulate = Color(0.9047464, 0.941597, 0.9784016, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -131,6 +132,7 @@ layout_mode = 2
 texture = ExtResource("4_lfrn8")
 
 [node name="Front Trees" type="HBoxContainer" parent="." unique_id=1657201418]
+modulate = Color(0.83473355, 0.88777226, 0.9539487, 1)
 layout_mode = 0
 offset_left = 2.206379
 offset_top = 260.46353
@@ -191,7 +193,7 @@ scale = Vector2(5, 5)
 [node name="Enemies" type="Node2D" parent="." unique_id=600136364]
 scale = Vector2(1.0783983, 1.0880797)
 
-[node name="Tower" type="Sprite2D" parent="." unique_id=1871822049]
+[node name="Tower" type="Sprite2D" parent="." unique_id=1871822049 node_paths=PackedStringArray("player")]
 z_index = 1
 position = Vector2(201, 343)
 scale = Vector2(0.7206087, 0.7206087)
@@ -199,6 +201,7 @@ texture = ExtResource("6_5i0tg")
 region_enabled = true
 region_rect = Rect2(134, 2, 345, 867)
 script = ExtResource("11_5v6r0")
+player = NodePath("../player")
 
 [node name="Tower2" type="Area2D" parent="Tower" unique_id=1253713721]
 scale = Vector2(1.0000001, 1)
@@ -298,9 +301,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -304.64752
+offset_left = -229.83414
 offset_top = -200.75073
-offset_right = 304.64752
+offset_right = 379.46094
 offset_bottom = 200.75073
 grow_horizontal = 2
 grow_vertical = 2
@@ -313,29 +316,38 @@ layout_mode = 2
 
 [node name="TextLabel" type="Label" parent="Buffs Screen/MarginContainer/VBoxContainer" unique_id=1999629281]
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.47058824, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
 text = "Choose A Buff"
 horizontal_alignment = 1
 
-[node name="Buffs" type="HBoxContainer" parent="Buffs Screen/MarginContainer/VBoxContainer" unique_id=261623093]
+[node name="ButtonMargins" type="MarginContainer" parent="Buffs Screen/MarginContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="Buff1" type="Button" parent="Buffs Screen/MarginContainer/VBoxContainer/Buffs" unique_id=1656253497]
+[node name="Buffs" type="VBoxContainer" parent="Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins" unique_id=261623093]
 layout_mode = 2
+
+[node name="Buff1" type="Button" parent="Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs" unique_id=1656253497]
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 24
 
-[node name="Buff2" type="Button" parent="Buffs Screen/MarginContainer/VBoxContainer/Buffs" unique_id=1251207103]
+[node name="Buff2" type="Button" parent="Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs" unique_id=1251207103]
 layout_mode = 2
+size_flags_vertical = 3
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 24
 
-[node name="Buff3" type="Button" parent="Buffs Screen/MarginContainer/VBoxContainer/Buffs" unique_id=1433743007]
+[node name="Buff3" type="Button" parent="Buffs Screen/MarginContainer/VBoxContainer/ButtonMargins/Buffs" unique_id=1433743007]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 24
 
 [connection signal="body_entered" from="Tower/Tower2" to="Tower" method="_on_tower_2_body_entered"]

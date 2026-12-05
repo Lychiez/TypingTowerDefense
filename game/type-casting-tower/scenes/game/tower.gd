@@ -1,8 +1,9 @@
 extends Sprite2D
 signal destroyed
+signal receiveEnemyAttack
 
 #30 health for testing
-var health = 10
+var health = 100
 @export var three_lives := Rect2(134, 2, 345, 867)
 @export var two_lives := Rect2(507, 5, 345, 867)
 @export var one_lives := Rect2(887, 31, 345, 867)
@@ -40,9 +41,11 @@ func _on_tower_2_body_entered(body: Node2D) -> void:
 	enemy.set_process(false)
 	enemySprite.animation_finished.connect(_on_enemy_attack_finished.bind(enemy), CONNECT_ONE_SHOT)
 	enemySprite.play(&"attack")
+	
 
 func _on_enemy_attack_finished(enemy: Enemy) -> void:
 	if enemy.is_queued_for_deletion() or enemy.health <= 0:
 		return
 	enemy.queue_free()
 	decrementHealth(enemy.damage)
+	receiveEnemyAttack.emit()

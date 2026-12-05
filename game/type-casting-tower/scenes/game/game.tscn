@@ -323,7 +323,7 @@ theme_override_font_sizes/font_size = 32
 text = "Choose A Buff"
 horizontal_alignment = 1
 
-[node name="ButtonMargins" type="MarginContainer" parent="Buffs Screen/MarginContainer/VBoxContainer"]
+[node name="ButtonMargins" type="MarginContainer" parent="Buffs Screen/MarginContainer/VBoxContainer" unique_id=1736123884]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 10

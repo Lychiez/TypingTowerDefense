@@ -7,7 +7,6 @@ signal enemy_spawned(enemy: Enemy)
 @export var current_player: Node2D
 @export var spawn_point: Marker2D
 @export var basic_enemy: PackedScene
-@export var boss_enemy: PackedScene
 @export var current_enemies: Node
 @export var spawn_interval = 3.0
 @onready var spawn_timer: Timer = $SpawnTimer
@@ -43,7 +42,7 @@ func spawn_enemy(enemyType: String) -> void:
 	match enemyType:
 		"basic":
 			enemy = basic_enemy.instantiate()
-			enemy.health = 20
+			enemy.health = 20 + ((5 * wave) / 2)
 			# damage is static, I don't really think 
 			# scalable damage by wave is balanced nor fun.
 			# difficulty will change through the speed of the enemy.

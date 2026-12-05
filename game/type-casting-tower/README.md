@@ -92,5 +92,7 @@ prompt "local goblin tribe finds out wizard has bank and tries to rob him
 calm music for a main menu screen for a tower defense game for children where a wizard sits upon the top of the tower waiting to defend against an invasion of goblins.
 the music is for before the actual siege" [Accessed: Dec. 3, 2026].
 
+[18] dwyl, “words_alpha.txt,” english-words, GitHub, 2024. [Online]. Available: https://github.com/dwyl/english-words/blob/master/words_alpha.txt.  [Accessed: Dec. 4, 2026].
+
 ## Educational Disclaimer
 This project was developed strictly for educational and classroom purposes as part of a school assignment. All copyrighted assets (including audio clips, images, or trademarks) belong to their respective owners. No copyright infringement is intended, and this project is not monetized or intended for commercial distribution under Fair Use guidelines.

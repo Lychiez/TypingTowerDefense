@@ -2,6 +2,6 @@
 # like the keys variable is read from HERE, not the other way around
 class_name playerData
 extends Resource
-@export var keys :int = 10
+@export var keys :int = 0
 @export var equipped: Item = null
 var boughtItems: Dictionary[String, Item] = {}

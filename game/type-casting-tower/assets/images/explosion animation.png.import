@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1ik50qvf1osm"
-path="res://.godot/imported/warloclSpriteSheet.png-0c254e6e8fe6ed24f5c7a3358d169be6.ctex"
+uid="uid://cp3v75ouf23hg"
+path="res://.godot/imported/explosion animation.png-9db985ad846314d161cf8f27fbb0b399.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/player/warloclSpriteSheet.png"
-dest_files=["res://.godot/imported/warloclSpriteSheet.png-0c254e6e8fe6ed24f5c7a3358d169be6.ctex"]
+source_file="res://assets/images/explosion animation.png"
+dest_files=["res://.godot/imported/explosion animation.png-9db985ad846314d161cf8f27fbb0b399.ctex"]
 
 [params]
 

@@ -1,33 +1,115 @@
 [gd_scene format=3 uid="uid://ddj55mj6w515b"]
 
-[ext_resource type="Texture2D" uid="uid://1ik50qvf1osm" path="res://scenes/player/warloclSpriteSheet.png" id="1_3qydi"]
+[ext_resource type="Texture2D" uid="uid://cthfl5atdw85k" path="res://assets/images/wizard tilesheet.png" id="2_gfjak"]
 [ext_resource type="Script" uid="uid://7wyrqlh2inxe" path="res://scenes/player/player.gd" id="2_q3lat"]
+[ext_resource type="Texture2D" uid="uid://cp3v75ouf23hg" path="res://assets/images/explosion animation.png" id="3_4kuee"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ky53y"]
-atlas = ExtResource("1_3qydi")
-region = Rect2(0, 0, 25, 26)
+[sub_resource type="AtlasTexture" id="AtlasTexture_524rm"]
+atlas = ExtResource("2_gfjak")
+region = Rect2(930, 362, 310, 362)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bvqhm"]
-atlas = ExtResource("1_3qydi")
-region = Rect2(25, 0, 25, 26)
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpg5x"]
+atlas = ExtResource("2_gfjak")
+region = Rect2(1240, 362, 310, 362)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_h00vy"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfjak"]
+atlas = ExtResource("2_gfjak")
+region = Rect2(0, 0, 310, 362)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jr2eg"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ky53y")
+"texture": SubResource("AtlasTexture_524rm")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bvqhm")
+"texture": SubResource("AtlasTexture_tpg5x")
+}],
+"loop": 0,
+"name": &"wizard attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfjak")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"wizard standing",
 "speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3xxp"]
+atlas = ExtResource("3_4kuee")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npwbq"]
+atlas = ExtResource("3_4kuee")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v42im"]
+atlas = ExtResource("3_4kuee")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn6s4"]
+atlas = ExtResource("3_4kuee")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oing"]
+atlas = ExtResource("3_4kuee")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5stf6"]
+atlas = ExtResource("3_4kuee")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_180ig"]
+atlas = ExtResource("3_4kuee")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ahg1b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3xxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npwbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v42im")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pn6s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7oing")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5stf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_180ig")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"fireball explosion",
+"speed": 10.0
 }]
 
 [node name="player" type="CharacterBody2D" unique_id=912395618 groups=["player"]]
 script = ExtResource("2_q3lat")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=81794753]
-sprite_frames = SubResource("SpriteFrames_h00vy")
-frame_progress = 0.5306102
+scale = Vector2(0.075, 0.075)
+sprite_frames = SubResource("SpriteFrames_jr2eg")
+animation = &"wizard attack"
+
+[node name="fireball attack" type="AnimatedSprite2D" parent="." unique_id=1589432923]
+z_index = 2
+position = Vector2(-1, 1)
+sprite_frames = SubResource("SpriteFrames_ahg1b")
+animation = &"fireball explosion"
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

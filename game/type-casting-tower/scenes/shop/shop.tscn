@@ -118,20 +118,20 @@ theme_override_constants/separation = 20
 [node name="topHatLabel" type="Label" parent="MarginContainer/ItemLister" unique_id=1576394335]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ctpgp")
-text = "Tophat: 2 keys"
+text = "Tophat: 25 keys"
 horizontal_alignment = 1
 
-[node name="santaHatLabel" type="Label" parent="MarginContainer/ItemLister" unique_id=127748329]
+[node name="shadesHatLabel" type="Label" parent="MarginContainer/ItemLister" unique_id=127748329]
 layout_mode = 2
 theme_override_constants/outline_size = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_7lxhl")
-text = "Santa Hat: 5 keys"
+text = "Shades: 100 keys"
 horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/ItemLister" unique_id=561031952]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_c4dyq")
-text = "Crown: 7 keys"
+text = "Crown: 250 keys"
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=2073675662]
@@ -159,7 +159,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ptf86")
 theme_override_styles/focus = SubResource("StyleBoxTexture_ge4d2")
 text = "BUY"
 
-[node name="santaBuyButton" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=52991861]
+[node name="shadesBuyButton" type="Button" parent="MarginContainer2/VBoxContainer" unique_id=52991861]
 custom_minimum_size = Vector2(150, 29)
 custom_maximum_size = Vector2(195, 29)
 layout_mode = 2
@@ -198,7 +198,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ptf86")
 theme_override_styles/focus = SubResource("StyleBoxTexture_ge4d2")
 text = "EQUIP"
 
-[node name="santaHatEquipButton" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=1229259714]
+[node name="shadesHatEquipButton" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=1229259714]
 custom_minimum_size = Vector2(0, 29)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_jp048")
@@ -233,13 +233,13 @@ theme = SubResource("Theme_ahg1b")
 [connection signal="mouse_entered" from="MarginContainer2/VBoxContainer/item #1 button" to="." method="_on_item_1_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer2/VBoxContainer/item #1 button" to="." method="_on_item_1_button_mouse_exited"]
 [connection signal="pressed" from="MarginContainer2/VBoxContainer/item #1 button" to="." method="_on_item_1_button_pressed"]
-[connection signal="mouse_entered" from="MarginContainer2/VBoxContainer/santaBuyButton" to="." method="_on_santa_buy_button_mouse_entered"]
-[connection signal="mouse_exited" from="MarginContainer2/VBoxContainer/santaBuyButton" to="." method="_on_santa_buy_button_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer2/VBoxContainer/shadesBuyButton" to="." method="_on_santa_buy_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer2/VBoxContainer/shadesBuyButton" to="." method="_on_santa_buy_button_mouse_exited"]
 [connection signal="mouse_entered" from="MarginContainer2/VBoxContainer/crownBuyButton" to="." method="_on_crown_buy_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer2/VBoxContainer/crownBuyButton" to="." method="_on_crown_buy_button_mouse_exited"]
 [connection signal="mouse_entered" from="MarginContainer3/VBoxContainer/equip button" to="." method="_on_equip_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer3/VBoxContainer/equip button" to="." method="_on_equip_button_mouse_exited"]
-[connection signal="mouse_entered" from="MarginContainer3/VBoxContainer/santaHatEquipButton" to="." method="_on_santa_hat_equip_button_mouse_entered"]
-[connection signal="mouse_exited" from="MarginContainer3/VBoxContainer/santaHatEquipButton" to="." method="_on_santa_hat_equip_button_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer3/VBoxContainer/shadesHatEquipButton" to="." method="_on_shades_hat_equip_button_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer3/VBoxContainer/shadesHatEquipButton" to="." method="_on_shades_hat_equip_button_mouse_exited"]
 [connection signal="mouse_entered" from="MarginContainer3/VBoxContainer/crownHatEquipButton" to="." method="_on_crown_hat_equip_button_mouse_entered"]
 [connection signal="mouse_exited" from="MarginContainer3/VBoxContainer/crownHatEquipButton" to="." method="_on_crown_hat_equip_button_mouse_exited"]

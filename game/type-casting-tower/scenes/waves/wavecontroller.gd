@@ -48,6 +48,11 @@ func spawn_enemy(enemyType: String) -> void:
 			# difficulty will change through the speed of the enemy.
 			enemy.damage = 10
 			enemy.speed = 30 + int(5 * wave) - enemy_speed_modifier
+			enemy.max_word_length = clampi(
+				WordClass.STARTING_MAX_LENGTH + wave - 1,
+				WordClass.STARTING_MAX_LENGTH,
+				WordClass.MAX_WORD_LENGTH
+			)
 			enemy.set_word()
 	if spawn_point != null and enemy != null:
 		# set the enemies position to the spawn point position before 

@@ -1,6 +1,8 @@
 class_name playerData
 extends Resource
 
+signal equipped_changed(item: Item)
+
 const PROFILE_PATH := "user://player_profile.cfg"
 const COSMETICS := {
 	"TopHat": {
@@ -17,7 +19,7 @@ const COSMETICS := {
 	},
 }
 
-@export var keys: int = 0
+@export var keys: int = 25
 @export var equipped: Item
 var boughtItems: Dictionary[String, Item] = {}
 
@@ -65,6 +67,8 @@ func toggle_cosmetic(item_name: String) -> void:
 	equipped = null if equipped == item else item
 	if _save_profile() != OK:
 		equipped = previous
+		return
+	equipped_changed.emit(equipped)
 
 func add_keys(amount: int) -> void:
 	if amount > 0:

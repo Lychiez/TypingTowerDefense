@@ -14,12 +14,13 @@ const LABEL_LIFT := 52.0
 @onready var enemyText: RichTextLabel = $EnemyText
 @onready var Sprite: AnimatedSprite2D = $Enemy
 @onready var _label_base_y := enemyText.position.y
+var max_word_length := WordClass.STARTING_MAX_LENGTH
 
 # Position is global to the scene/node in godot, so no need for position variable. 
 
-# used by waveController to set the word for the enemy
+# Use the same length cap when the enemy spawns and after a hit.
 func set_word() -> void:
-	currWord = WordClass.wordsList.pick_random()
+	currWord = WordClass.pick_word(max_word_length)
 
 func set_queue_position(queue_index: int) -> void:
 	var lift := LABEL_LIFT if queue_index % 2 == 1 else 0.0

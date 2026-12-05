@@ -96,7 +96,7 @@ func dealDamage(currEnemy: Enemy) -> void:
 	fireball.play("fireball explosion")
 	if (currEnemy.health > 0):
 		currEnemy.health -= damage
-		currEnemy.currWord = WordClass.wordsList.pick_random()
+		currEnemy.set_word()
 	if (currEnemy.health <= 0):
 		currEnemy.destroy()
 		PlayerData.profile.add_keys(keyModifier)

@@ -53,6 +53,13 @@ Initial release of Type Casting Tower complete with waves, cosmetics, buffs and 
 - A personal computer.
 - A stable internet connection to download the game or play on the website.
 - A working keyboard and mouse.
+- If the game was accessed to run on the website 
+		Click within the game window to start playing
+- If the game was downloaded from the website to run
+		Double click on the executable, TypeCastingTower.exe
+- If the only downloaded the game files without executable
+		The user must have godot, unzip the files, open them with Godot as a project, 
+		run the game from main scene
 
 ## Credits & Acknowledgments & Assets
 [1] Benny Chen, Alex Ly, Sandy He, Soon Thao, and Joshua MacNeil, “Typing Tower Defense,” Project Website. [Online]. Available: https://lychiez.github.io/TypingTowerDefense/. [Accessed: Dec. 4, 2026].

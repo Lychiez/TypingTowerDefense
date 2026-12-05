@@ -11,6 +11,7 @@ var streak := 0
 var score := 0
 const listOfBuffs := ["Upgrade Damage", "Upgrade Health", "Slow Down The Monsters", "Increase Key Drops"]
 var currBuffs := [null, null, null]
+var _equipped_hat: Sprite2D
 
 @onready var buffOverlay: PanelContainer = $"Buffs Screen"
 @onready var buffs: Array[Button] = [
@@ -24,28 +25,8 @@ var currBuffs := [null, null, null]
 
 
 func _ready() -> void:
-	var item: Item = PlayerData.profile.equipped
-	if item != null:
-		var hat := Sprite2D.new()
-		hat.texture = item.texture
-		hat.position = player.position
-		match item.itemName:
-			"TopHat":
-				hat.position += Vector2(-7, -41)
-				hat.rotation_degrees = -10
-				hat.scale = Vector2(0.35, 0.35)
-			"ShadesHat":
-				hat.flip_h = true
-				hat.position += Vector2(-2, -18)
-				hat.scale = Vector2(0.4, 0.4)
-			"CrownHat":
-				hat.flip_h = true
-				hat.position += Vector2(-5, -36)
-				hat.rotation_degrees = -10
-				hat.scale = Vector2(0.45, 0.45)
-		hat.name = "hatNode"
-		add_child(hat)
-		hat.reparent(player)
+	PlayerData.profile.equipped_changed.connect(_update_equipped_hat)
+	_update_equipped_hat(PlayerData.profile.equipped)
 	# Hide the buffOverlay
 	buffOverlay.hide()
 	for i in range(buffs.size()):
@@ -56,6 +37,36 @@ func _ready() -> void:
 	tower.destroyed.connect(_on_tower_destroyed)
 	tower.receiveEnemyAttack.connect(_on_enemy_hit)
 	waveController.start_wave(2);
+
+func _update_equipped_hat(item: Item) -> void:
+	if _equipped_hat != null:
+		player.remove_child(_equipped_hat)
+		_equipped_hat.queue_free()
+		_equipped_hat = null
+	if item == null:
+		return
+
+	var hat := Sprite2D.new()
+	hat.texture = item.texture
+	hat.position = player.position
+	match item.itemName:
+		"TopHat":
+			hat.position += Vector2(-7, -41)
+			hat.rotation_degrees = -10
+			hat.scale = Vector2(0.35, 0.35)
+		"ShadesHat":
+			hat.flip_h = true
+			hat.position += Vector2(-2, -18)
+			hat.scale = Vector2(0.4, 0.4)
+		"CrownHat":
+			hat.flip_h = true
+			hat.position += Vector2(-5, -36)
+			hat.rotation_degrees = -10
+			hat.scale = Vector2(0.45, 0.45)
+	hat.name = "hatNode"
+	add_child(hat)
+	hat.reparent(player)
+	_equipped_hat = hat
 
 func _on_enemy_spawned(enemyNode: Enemy) -> void:
 	enemyNode.enemyDeath.connect(_on_enemy_death)

@@ -71,15 +71,22 @@ func clear_word_states() -> void:
 # Unless you backspace fully and input becomes "" again.
 func grabEnemy(currentChar: String) -> void:
 	var enemies = get_tree().get_nodes_in_group("enemies")
+	var best_enemy = null
 	for node in enemies:
 		var enemy = node as Enemy
 		if enemy and enemy.health > 0 and not enemy.is_queued_for_deletion() and enemy.currWord.begins_with(currentChar):
-			currEnemy = enemy
-			currEnemy.set_word_state(true)
-			target_selected.emit(true)
-			pass
+			if best_enemy == null:
+				best_enemy = enemy
+				continue
+			if (best_enemy == null or enemy.global_position.x < best_enemy.global_position.x):
+				best_enemy = enemy
+			continue
 		else:
 			enemy.set_word_state(false)
+	if best_enemy != null:
+		currEnemy = best_enemy
+		currEnemy.set_word_state(true)
+		target_selected.emit(true)
 
 func dealDamage(currEnemy: Enemy) -> void:
 	# play attack animations

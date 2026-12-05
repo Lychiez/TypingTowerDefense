@@ -97,12 +97,12 @@ func on_buff_selected(choice: int) -> void:
 func apply_buffs(buffChoice: String) -> void:
 	match buffChoice:
 		listOfBuffs[0]:
-			player.damage += 5 * waveController.wave
+			player.damage += (5 + waveController.wave)
 		listOfBuffs[1]:
-			tower.health += 5 * waveController.wave
+			tower.health += (5 + waveController.wave)
 			tower.updateAppearance()
 		listOfBuffs[2]:
-			waveController.enemy_speed_modifier += 1
+			waveController.enemy_speed_modifier += 10
 		listOfBuffs[3]:
 			player.keyModifier += 2
 
@@ -112,9 +112,9 @@ func _on_enemy_hit() -> void:
 
 func _on_enemy_death(deathPosition: Vector2i, enemyDamage: int) -> void:
 	if (enemyDamage > 10):
-		score += 5
+		score += 5 + streak
 	else:
-		score += 1
+		score += 1 + streak
 	var popup := Sprite2D.new()
 	popup.texture = POPUP_TEXTURE
 	popup.scale = Vector2(3, 3)

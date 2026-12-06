@@ -12,7 +12,7 @@ signal enemy_spawned(enemy: Enemy)
 @export var spawn_interval = 3.0
 @onready var spawn_timer: Timer = $SpawnTimer
 
-var enemy_speed_modifier := 1:
+var enemy_speed_modifier := 1.0:
 	set(value):
 		enemy_speed_modifier = value
 		enemy_stats_changed.emit()
@@ -29,7 +29,7 @@ func start_wave(count: int) -> void:
 
 func get_basic_enemy_stats() -> Dictionary[String, int]:
 	return {
-		"speed": 30 + int(5 * wave) - enemy_speed_modifier,
+		"speed": (30 + int(5 * wave)) * enemy_speed_modifier,
 		"damage": 10,
 		"health": 20 + ((5 * wave) / 2),
 	}

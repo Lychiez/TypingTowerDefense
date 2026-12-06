@@ -112,7 +112,7 @@ func on_buff_selected(choice: int) -> void:
 	waveController.start_wave(2 + (waveController.wave + 1))
 
 func _stat_upgrade_amount() -> int:
-	return 5 * waveController.wave
+	return 2 + waveController.wave
 
 func apply_buffs(buffChoice: String) -> void:
 	match buffChoice:
@@ -122,7 +122,7 @@ func apply_buffs(buffChoice: String) -> void:
 			tower.health += _stat_upgrade_amount()
 			tower.updateAppearance()
 		listOfBuffs[2]:
-			waveController.enemy_speed_modifier += 10
+			waveController.enemy_speed_modifier *= 0.85
 		listOfBuffs[3]:
 			player.keyModifier += KEY_DROP_BONUS
 	_update_stats_label()

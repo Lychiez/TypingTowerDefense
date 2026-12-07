@@ -17,6 +17,8 @@ func _ready() -> void:
 	high_score_button.pressed.connect(_on_high_score_pressed)
 	exit_button.pressed.connect(_on_exit_pressed)
 	play_button.grab_focus()
+	if OS.has_feature("web"):
+		$%ExitButton.hide()
 
 func _on_play_pressed() -> void:
 	print("Game not built yet")

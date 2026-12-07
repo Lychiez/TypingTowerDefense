@@ -36,7 +36,7 @@ theme_override_constants/separation = 25
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1364257234]
 layout_mode = 2
-text = "Typing Tower Defense"
+text = "Type Casting Tower"
 horizontal_alignment = 1
 
 [node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=42509793]
